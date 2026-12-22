@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local request form</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eff3fa; color: #18253e; font: 16px Arial, sans-serif; }
+main { width: min(800px, calc(100% - 32px)); margin: 16px auto; padding: 24px; background: #fff; border-radius: 14px; }
+h1 { margin: 0; font-size: 28px; }
+.intro { margin: 8px 0 18px; line-height: 1.4; color: #526078; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { margin-top: 14px; }
+.row .field { margin-top: 0; min-width: 0; }
+label, .label { display: block; margin-bottom: 6px; line-height: 20px; font-weight: bold; }
+input, textarea, #category { width: 100%; border: 2px solid #8190aa; border-radius: 6px; background: white; color: #18253e; font: 18px Arial, sans-serif; padding: 10px 12px; }
+input, #category { height: 44px; }
+textarea { height: 80px; resize: none; display: block; }
+input:focus, textarea:focus, button:focus-visible { outline: 2px solid #1749c7; outline-offset: 2px; }
+.dropdown { position: relative; }
+#category { text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+#category-menu { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 10; padding: 4px; border: 1px solid #8190aa; border-radius: 6px; background: white; box-shadow: 0 6px 20px #18253e26; }
+[hidden] { display: none !important; }
+.option { display: block; width: 100%; height: 42px; text-align: left; padding: 8px 12px; border: 0; border-radius: 4px; background: white; color: #18253e; font: 18px Arial, sans-serif; cursor: pointer; }
+.option:hover, .option:focus { background: #e5edff; }
+#submit { margin-top: 16px; height: 44px; padding: 0 24px; border: 0; border-radius: 6px; background: #1749c7; color: white; font: bold 18px Arial, sans-serif; cursor: pointer; }
+#status { margin: 12px 0 0; min-height: 24px; line-height: 24px; color: #526078; }
+#status.error { color: #a52121; }
+#status.recorded { color: #12633c; }
+@media (max-width: 520px) { main { padding: 18px; } .row { gap: 10px; } input { font-size: 16px; padding: 8px; } h1 { font-size: 25px; } }
+</style>
+<main>
+  <h1>Local request form</h1>
+  <p class="intro">Practice form. Nothing is sent to a server.</p>
+  <form id="request-form" novalidate autocomplete="off">
+    <div class="row">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Full name"></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@example.com"></div>
+    </div>
+    <div class="field">
+      <span id="category-label" class="label">Category</span>
+      <div class="dropdown">
+        <button id="category" type="button" role="combobox" aria-labelledby="category-label category-value" aria-expanded="false" aria-controls="category-menu" aria-haspopup="listbox">
+          <span id="category-value">Choose a category</span><span aria-hidden="true">▾</span>
+        </button>
+        <div id="category-menu" role="listbox" aria-labelledby="category-label" hidden>
+          <button class="option" type="button" role="option" aria-selected="false">Bug report</button>
+          <button class="option" type="button" role="option" aria-selected="false">Feature request</button>
+          <button class="option" type="button" role="option" aria-selected="false">Feedback</button>
+        </div>
+      </div>
+    </div>
+    <div class="field"><label for="notes">Notes</label><textarea id="notes" name="notes" placeholder="Write a short note"></textarea></div>
+    <button id="submit" type="submit">Submit request</button>
+    <p id="status" role="status" aria-live="polite">Not submitted.</p>
+  </form>
+</main>
+<script>
+const form = document.querySelector('#request-form');
+const status = document.querySelector('#status');
+const category = document.querySelector('#category');
+const menu = document.querySelector('#category-menu');
+let selectedCategory = '';
+window.formResult = {submitted: false, values: {}};
+function closeMenu() {
+  menu.hidden = true;
+  category.setAttribute('aria-expanded', 'false');
+}
+function markEdited() {
+  window.formResult = {submitted: false, values: {}};
+  status.className = '';
+  status.textContent = 'Not submitted.';
+}
+form.addEventListener('input', markEdited);
+category.addEventListener('click', () => {
+  menu.hidden = !menu.hidden;
+  category.setAttribute('aria-expanded', String(!menu.hidden));
+});
+document.querySelectorAll('.option').forEach(option => {
+  option.addEventListener('click', () => {
+    selectedCategory = option.textContent;
+    document.querySelector('#category-value').textContent = selectedCategory;
+    document.querySelectorAll('.option').forEach(item => item.setAttribute('aria-selected', String(item === option)));
+    closeMenu();
+    markEdited();
+    category.focus();
+  });
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.dropdown')) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMenu();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  closeMenu();
+  const values = {name: form.elements.name.value, email: form.elements.email.value,
+                  category: selectedCategory, notes: form.elements.notes.value};
+  const missing = Object.keys(values).filter(key => !values[key].trim());
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email);
+  const accepted = missing.length === 0 && validEmail;
+  window.formResult = {submitted: accepted, values};
+  status.className = accepted ? 'recorded' : 'error';
+  status.textContent = missing.length ? 'Please complete: ' + missing.join(', ') + '.'
+    : !validEmail ? 'Please enter a valid email.'
+    : 'Submission recorded. You can edit and submit again.';
+});
+</script>
+</html>

@@ -1,0 +1,45 @@
+{
+  "created": "2026-11-17",
+  "purpose": "Development baseline for referring to a product and clicking its identical View button",
+  "cases": 24,
+  "widths": [
+    980,
+    1400
+  ],
+  "orders": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      5,
+      2,
+      0,
+      4,
+      1,
+      3
+    ]
+  ],
+  "models": [
+    "Qwen3.5-0.8B base",
+    "clean-003 LoRA"
+  ],
+  "max_pixels": 524288,
+  "output_tokens": 32,
+  "parser": "strict",
+  "max_model_calls_per_case": 1,
+  "success": "Actual modal opens and its product ID and title match the requested product",
+  "input": "Screenshot and target description",
+  "data_usage": "All cases are development diagnostics, eligible for future training. Future final evaluation requires separate page templates.",
+  "training": "No parameter updates in this baseline stage.",
+  "comparison": {
+    "protocol": "compat parser v2, 128 output tokens for both base and clean-003",
+    "reason": "Use previously implemented native point/box compatibility to avoid conflating formatting with localization.",
+    "timing": "Recorded after initial clean strict diagnostic, before base or clean compatibility comparison.",
+    "initial_strict_run": "catalog-v1-clean-strict retained as development diagnostic"
+  }
+}

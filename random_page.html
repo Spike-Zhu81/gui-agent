@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>GUI Agent random layout</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eff3fa; color: #18253e; font: 20px Arial, sans-serif; }
+main { position: absolute; height: 400px; background: white; border-radius: 16px; }
+h1 { position: absolute; top: 24px; left: 32px; margin: 0; font-size: 30px; }
+.instruction { position: absolute; top: 78px; left: 32px; right: 32px; margin: 0; line-height: 1.4; }
+label { position: absolute; left: 32px; }
+input { position: absolute; left: 32px; right: 32px; width: calc(100% - 64px); height: 60px;
+        padding: 16px; font: inherit; border: 2px solid #8190aa; border-radius: 6px; }
+button { position: absolute; width: 140px; height: 56px; background: #1749c7; color: white;
+         border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
+#result { position: absolute; top: 350px; left: 32px; right: 32px; margin: 0; color: #12633c; font-weight: bold; }
+</style>
+<main>
+  <h1>GUI Agent practice</h1>
+  <p class="instruction">Enter <strong>GUI Agent</strong> in the box, then click Search.</p>
+  <label for="query">Search query</label>
+  <input id="query" autocomplete="off" placeholder="Enter your query here">
+  <button id="search" type="button">Search</button>
+  <p id="result" aria-live="polite">Waiting for search.</p>
+</main>
+<script>
+const config = /*CASE_CONFIG*/;
+function arrange() {
+  const width = Math.min(config.width, innerWidth - 48);
+  const card = document.querySelector('main');
+  card.style.width = width + 'px';
+  card.style.left = (24 + Math.max(0, innerWidth - width - 48) * config.x_ratio) + 'px';
+  card.style.top = (24 + Math.max(0, innerHeight - 400 - 48) * config.y_ratio) + 'px';
+  document.querySelector('label').style.top = (config.input_top - 28) + 'px';
+  document.querySelector('#query').style.top = config.input_top + 'px';
+  const button = document.querySelector('#search');
+  button.style.top = (config.input_top + 80) + 'px';
+  button.style.left = (32 + (width - 64 - 140) * config.button_ratio) + 'px';
+}
+arrange();
+window.addEventListener('resize', arrange);
+window.demoResult = {submitted: false, query: ''};
+document.querySelector('#search').addEventListener('click', () => {
+  const query = document.querySelector('#query').value;
+  window.demoResult = {submitted: true, query};
+  document.querySelector('#result').textContent = 'Search submitted: ' + query;
+});
+</script>
+</html>

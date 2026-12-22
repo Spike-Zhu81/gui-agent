@@ -1,0 +1,95 @@
+{
+  "id": "cards-w980-o0-release",
+  "template": "cards",
+  "width": 980,
+  "order": 0,
+  "target_id": "release",
+  "instruction": "The Open button on the project card titled \"Release planning\".",
+  "image": "click-example.png",
+  "image_sha256": "5eeafcbf1b573654512f55267b7b3dfd9532d38b43bef719cd7cbe742d3d8244",
+  "reference": {
+    "bbox": [
+      0.06589958158995816,
+      0.39939485627836613,
+      0.1570508629707113,
+      0.4599092284417549
+    ],
+    "center": [
+      111.47522228033472,
+      429.6520423600605
+    ],
+    "viewport": [
+      956,
+      661
+    ],
+    "visible": true
+  },
+  "prediction": {
+    "point": [
+      94,
+      428
+    ],
+    "raw": "[94, 428]\n",
+    "generation_seconds": 1.3007622330000004,
+    "request_seconds": 1.379678846000047,
+    "image_info": {
+      "original_size": [
+        956,
+        661
+      ],
+      "processed_size": [
+        864,
+        576
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          36,
+          54
+        ]
+      ],
+      "patch_size": 16,
+      "merge_size": 2,
+      "visual_tokens": 486
+    },
+    "peak_allocated_gib": 1.753373146057129,
+    "peak_reserved_gib": 1.818359375
+  },
+  "coordinate_trace": {
+    "screenshot_size": [
+      956,
+      661
+    ],
+    "viewport_css_size": [
+      956,
+      661
+    ],
+    "normalized_point": [
+      94,
+      428
+    ],
+    "mouse_xy": [
+      89,
+      282
+    ],
+    "rounding_error_css": [
+      -0.8640000000000043,
+      -0.9080000000000155
+    ]
+  },
+  "clicked_element": {
+    "tag": "BUTTON",
+    "target": "release",
+    "text": "Open"
+  },
+  "state": {
+    "action": "open",
+    "dialogOpen": true,
+    "enabled": [],
+    "selectedId": "release",
+    "title": "Release planning"
+  },
+  "point_hit": true,
+  "success": true,
+  "failure_type": null
+}

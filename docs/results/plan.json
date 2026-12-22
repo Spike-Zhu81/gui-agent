@@ -1,0 +1,69 @@
+{
+  "created_date": "2026-12-03",
+  "experiment": "full-epoch-001",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "seed": 109,
+  "public_train_count": 5354,
+  "synthetic_train_count": 384,
+  "train_count": 5738,
+  "epochs": 1,
+  "steps": 2869,
+  "accum": 2,
+  "lr": 5e-05,
+  "warmup_steps": 287,
+  "minimum_lr_ratio": 0.1,
+  "max_pixels": 524288,
+  "memory_fraction": 0.5,
+  "empty_cache_every": 1,
+  "dtype": "bfloat16",
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "vision_encoder_frozen": true,
+  "model_ids": {
+    "base": null,
+    "clean-003": "outputs/clean-003/adapter",
+    "low-lr-mixed": "outputs/adjacent-low-lr-v1-mixed/adapter",
+    "full-epoch-001": "outputs/full-epoch-001/train/adapter"
+  },
+  "historical_adapter_hashes": {
+    "clean-003": "30863679414a33e9e798bd610ccf7b6bcc8219f8e6a2f220c28eaf5d1bdeb40d",
+    "low-lr-mixed": "1625b84aad522a456abaa8368e7161b3425f3cc75039cb586b5c36b4e954dd25"
+  },
+  "validation_counts": {
+    "public": 628,
+    "dev": 64
+  },
+  "test_count": 1428,
+  "evaluation": {
+    "parser": "compat-v2",
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "max_pixels": 524288,
+    "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+    "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+  },
+  "selection": {
+    "primary": "micro pooled compatible hits / 692",
+    "tie_breakers": [
+      "public-validation compatible hits",
+      "pooled strict-format count",
+      "fixed candidate order: base, clean-003, low-lr-mixed, full-epoch-001"
+    ],
+    "browser_role": "32 cases at 524288, full-epoch-001 only; report separately, not used to select"
+  },
+  "test_policy": {
+    "no_test_access_during_validation": true,
+    "only_after_frozen_manifest": true,
+    "models": [
+      "base",
+      "frozen_winner"
+    ],
+    "one_run_per_unique_model": true,
+    "if_winner_is_base": "Run base once and alias the identical result; do not rerun.",
+    "no_test_based_tuning": true,
+    "historical_exposure": "Previously evaluated first 256 public test records with base and pilot-001. Full test cannot truthfully be described as never observed."
+  },
+  "preservation": "All new artifacts under outputs/full-epoch-001. Existing weights, logs, datasets and documentation untouched."
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product catalog practice</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eff3fa; color: #18253e; font: 16px Arial, sans-serif; }
+main { max-width: 920px; margin: 20px auto; padding: 22px; background: white; border-radius: 12px; }
+h1 { margin: 0 0 8px; font-size: 27px; }
+p { margin: 0 0 16px; color: #526078; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #f4f6fa; text-align: left; height: 34px; }
+th, td { padding: 9px 14px; border-bottom: 1px solid #dbe2ed; }
+td { height: 60px; }
+td:last-child { text-align: right; }
+button { background: #1749c7; color: white; border: 0; border-radius: 5px; padding: 10px 22px; font: bold 15px Arial, sans-serif; cursor: pointer; }
+button:focus-visible { outline: 3px solid #eb9e22; outline-offset: 2px; }
+.swatch { width: 16px; height: 16px; display: inline-block; margin-right: 12px; border-radius: 3px; vertical-align: middle; }
+dialog { border: 1px solid #8190aa; border-radius: 10px; width: 360px; padding: 24px; }
+dialog::backdrop { background: #18253e60; }
+#detail-title { margin-top: 0; }
+</style>
+<main>
+<h1>Product catalog</h1>
+<p>Choose View to open a product's details.</p>
+<table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Details</th></tr></thead><tbody id="products"></tbody></table>
+<dialog id="details"><h2 id="detail-title"></h2><p id="detail-description"></p><button id="close">Close</button></dialog>
+</main>
+<script>
+const products = [
+ {id:"blue-backpack",name:"Blue backpack",category:"Bags",price:49,color:"#3178ba"},
+ {id:"red-backpack",name:"Red backpack",category:"Bags",price:49,color:"#b94747"},
+ {id:"blue-bottle",name:"Blue water bottle",category:"Drinkware",price:19,color:"#3178ba"},
+ {id:"green-bottle",name:"Green water bottle",category:"Drinkware",price:19,color:"#40845b"},
+ {id:"black-mug",name:"Black travel mug",category:"Drinkware",price:24,color:"#333b45"},
+ {id:"blue-mug",name:"Blue travel mug",category:"Drinkware",price:24,color:"#3178ba"}
+];
+const orders = [[0,1,2,3,4,5],[5,2,0,4,1,3]];
+const orderIndex = Number(new URLSearchParams(location.search).get("order") || 0);
+if (!Number.isInteger(orderIndex) || !orders[orderIndex]) throw new Error("Invalid order");
+window.catalogResult = {openedId:null,history:[]};
+for (const index of orders[orderIndex]) {
+ const product = products[index];
+ const row = document.createElement("tr");
+ row.dataset.productId = product.id;
+ row.innerHTML = '<td><span class="swatch"></span><strong></strong></td><td></td><td></td><td><button type="button">View</button></td>';
+ row.querySelector(".swatch").style.background = product.color;
+ row.querySelector("strong").textContent = product.name;
+ row.cells[1].textContent = product.category;
+ row.cells[2].textContent = "$" + product.price;
+ row.querySelector("button").addEventListener("click", () => {
+   window.catalogResult.openedId = product.id;
+   window.catalogResult.history.push(product.id);
+   document.querySelector("#detail-title").textContent = product.name;
+   document.querySelector("#detail-description").textContent = product.category + " · $" + product.price;
+   document.querySelector("#details").showModal();
+ });
+ document.querySelector("#products").append(row);
+}
+document.querySelector("#close").addEventListener("click", () => document.querySelector("#details").close());
+</script>
+</html>

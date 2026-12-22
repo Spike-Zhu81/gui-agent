@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>GUI Agent - local practice</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eff3fa; color: #18253e; font: 20px Arial, sans-serif; }
+main { width: 720px; max-width: 90vw; margin: 100px auto; padding: 40px; background: white; border-radius: 16px; }
+h1 { font-size: 32px; margin-top: 0; }
+p { line-height: 1.6; }
+label { display: block; margin: 24px 0 10px; }
+input { width: 100%; padding: 16px; font: inherit; border: 2px solid #8190aa; border-radius: 6px; }
+button { margin-top: 20px; padding: 16px 38px; background: #1749c7; color: white; border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
+#result { min-height: 32px; font-weight: bold; color: #12633c; }
+</style>
+<main>
+  <h1>GUI Agent practice</h1>
+  <p>Enter <strong>GUI Agent</strong> in the box, then click Search.</p>
+  <label for="query">Search query</label>
+  <input id="query" autocomplete="off" placeholder="Enter your query here">
+  <button id="search" type="button">Search</button>
+  <p id="result" aria-live="polite">Waiting for search.</p>
+</main>
+<script>
+window.demoResult = {submitted: false, query: ''};
+document.querySelector('#search').addEventListener('click', () => {
+  const query = document.querySelector('#query').value;
+  window.demoResult = {submitted: true, query};
+  document.querySelector('#result').textContent = 'Search submitted: ' + query;
+});
+</script>
+</html>

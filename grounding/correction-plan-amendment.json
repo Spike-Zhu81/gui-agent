@@ -1,0 +1,10 @@
+{
+  "date":"2026-11-07",
+  "timing":"Before either continuation training arm",
+  "reason":"Initial six training conditions yielded only one unique localization miss; initial development execution was 3/3. Expand layout stress before training; preserve initial data.",
+  "training_addition":"12 conditions: stacked/offset x 3 compact shifted variants x widths 980/1400",
+  "development_addition":"reordered-hard layout x widths 980/1100/1400; frozen dev-expanded.jsonl has 36 probes",
+  "unchanged":"Initial adapter, two arms, 100 updates x 2 samples, lr 5e-5, seed73, model input, parser, output budget",
+  "guard":"DOM reference stays outside model inputs. No public test reused. Separate training-replay fit from held-out layout performance.",
+  "limitation":"Development set design was adapted after observing initial baseline. No blind benchmark claim; no changing budgets based on post-training results. Still related synthetic CSS variants."
+}

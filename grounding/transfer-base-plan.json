@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-17",
+  "purpose": "Compare the pinned unadapted 0.8B base model with clean-003 at both resolutions on all 32 frozen transfer tasks.",
+  "original_plan_sha256": "9deb5cb5d27f1692335a2523aa60a1e38883bb5e26cd74ee471edd9b94056dfa",
+  "original_plan": "transfer-plan.json",
+  "base_model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "max_pixels": [
+    524288,
+    1048576
+  ],
+  "parser": "compat",
+  "max_new_tokens": 128,
+  "count_per_setting": 32,
+  "reference_runs": [
+    "outputs/transfer-v1-524288",
+    "outputs/transfer-v1-1048576"
+  ],
+  "controls": "Same pages, task instructions, screenshots, browser version, token budget, parser and one-click execution. No retries or training. Check hashes per case before comparison. Only base model versus LoRA differs at each resolution.",
+  "runner_before_sha256": "0ede432bbca4b149eff974c57556f83e85ea7d5cd1443d7ac33729e5496483e5",
+  "runner_after_sha256": "6ed744d3dd8ad2d5c957ba4a6551b564adc1e69714d013804db3366ce4fdf574",
+  "runner_change": "Added an explicit --base flag and model identity checks. Task loop, prompts, clicks and scoring are unchanged; diff saved with source backup.",
+  "caveat": "Development comparison after observing clean-003 results; not a blind test, not a comparison with the separately installed Qwen3.5-4B GGUF model."
+}

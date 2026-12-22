@@ -1,0 +1,16 @@
+{
+  "experiment": "pilot-001",
+  "created_local_date": "2026-11-05",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "train": {"steps": 200, "gradient_accumulation": 2, "seed": 42, "max_pixels": 524288},
+  "validation": {"file": "data/val.jsonl", "limit": 128},
+  "pilot_test": {"file": "data/test.jsonl", "limit": 256, "sha256_full_manifest": "62d68f959a50933c6ca7abb3f9dca5b701e08b0024a17c0a2443da8267f1b687"},
+  "browser_check": {"page": "original form_page.html", "window_widths": [980, 1100, 1400], "max_steps": 12, "mode": "fixed workflow, DOM verification, screenshot-only model localization"},
+  "notes": [
+    "Fixed-order pilot test subset chosen before evaluating test labels or predictions.",
+    "Pilot test becomes development evidence after viewing results. A later tuned system needs a new untouched final evaluation.",
+    "No model/hyperparameter selection using pilot test performance.",
+    "Small pilot tests feasibility; not a complete training run, official benchmark or hiring-readiness claim."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "stage": "pre-training isolation only",
+  "counts": {
+    "public_train": 5354,
+    "synthetic_train": 384,
+    "public": 628,
+    "dev": 64,
+    "test": 1428
+  },
+  "merged_count": 5738,
+  "unique_train_ids": 5738,
+  "unique_train_images": 120,
+  "heldout_image_intersections": {
+    "public": 0,
+    "dev": 0,
+    "test": 0
+  },
+  "additional_dev_checks": {
+    "data/correction-v1/dev-expanded.jsonl": {
+      "rows": 36,
+      "train_overlap": 0
+    },
+    "data/correction-v1/dev-probes.jsonl": {
+      "rows": 18,
+      "train_overlap": 0
+    }
+  },
+  "files": {
+    "train": {
+      "path": "data/train.jsonl",
+      "count": 5738,
+      "sha256": "1230b97df8326d0b94f3bdc4d751ea02e528ac2463133c037f45cd969f932787"
+    },
+    "public": {
+      "path": "data/public.jsonl",
+      "count": 628,
+      "sha256": "5fa39d3cb56af7faf362317f0d57f41c3c8591de9a785275ad2874f53f6bf2c4"
+    },
+    "dev": {
+      "path": "data/dev.jsonl",
+      "count": 64,
+      "sha256": "5ca3be21525233e2f2f9d792c788d84b3d73fa7620311c90dd93c3765dc99cf3"
+    },
+    "test": {
+      "path": "data/test.jsonl",
+      "count": 1428,
+      "sha256": "011c9202854eb316fe1653a82d334034416399ec4dbabffee048d01a9a61f411"
+    }
+  },
+  "source_files": {
+    "public_train": {
+      "path": "data/train-clean.jsonl",
+      "sha256": "695db734d4dad513926f8b8bb44d0c03dd734b2ed385f86a1b3851d08d01f410"
+    },
+    "synthetic_train": {
+      "path": "data/adjacent-v1/train.jsonl",
+      "sha256": "69d0270156f1aeeb4cd09a8e3bf32bdcb52abac2a3bec058c10d6b83a69de561"
+    },
+    "public": {
+      "path": "data/val.jsonl",
+      "sha256": "13d830af40f452738ae840986e0c67ce1c3d7638b55846039f5aa10e6384fd60"
+    },
+    "dev": {
+      "path": "data/adjacent-v1/dev.jsonl",
+      "sha256": "77e52be8e4a54918cf2279afe8a83ffe35853200c7ce048f08983c50a1bc1bc9"
+    },
+    "test": {
+      "path": "data/test.jsonl",
+      "sha256": "62d68f959a50933c6ca7abb3f9dca5b701e08b0024a17c0a2443da8267f1b687"
+    }
+  },
+  "unique_images_rehashed": 157,
+  "known_prior_test_exposure_count": 256,
+  "test_policy": "No test predictions generated here; stage 2 must not open test data."
+}

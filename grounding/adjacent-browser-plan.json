@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-17",
+  "purpose": "Actual one-click regression after the adjacent-control training experiment",
+  "models": {
+    "control": "a06094648463ade3979c1ea669917607dcf5b2af836d33e7ba04371e0acdbd48",
+    "mixed": "2003a81cb7dbf59d8cea7399b6ca2014b6e2a787d409bee8a2375151a5a74eb2"
+  },
+  "max_pixels": [
+    524288,
+    1048576
+  ],
+  "parser": "compat",
+  "max_new_tokens": 128,
+  "cases_per_run": 32,
+  "reference_runs": [
+    "transfer-v1-524288",
+    "transfer-v1-1048576"
+  ],
+  "task_plan_sha256": "9deb5cb5d27f1692335a2523aa60a1e38883bb5e26cd74ee471edd9b94056dfa",
+  "runner_sha256": "31751e29c98771927d94d63769693ed764588e976eeb1f0df417daefeb16e56a",
+  "reference_runner_sha256": "6ed744d3dd8ad2d5c957ba4a6551b564adc1e69714d013804db3366ce4fdf574",
+  "change": "Only adapter identity checking and recorded runner filename changed; browser loop, screenshots, instructions, click budget and scoring are identical.",
+  "scope": "Post-training development regression. Old template outcomes have already been observed. All four new runs are retained; no prompt or weight changes between runs."
+}
