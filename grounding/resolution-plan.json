@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-17",
+  "model": "Qwen3.5-0.8B",
+  "adapter": "outputs/clean-003/adapter",
+  "pixels": [
+    262144,
+    524288,
+    1048576
+  ],
+  "min_pixels": 65536,
+  "parser": "compat",
+  "output_tokens": 128,
+  "cases_per_setting": 24,
+  "widths": [
+    980,
+    1400
+  ],
+  "orders": [
+    0,
+    1
+  ],
+  "metrics": [
+    "actual product detail success",
+    "point-in-box",
+    "generation latency excluding first cold request",
+    "allocated GPU memory peak",
+    "coordinate rounding error"
+  ],
+  "controls": "Same screenshots, target descriptions, model weights, parser and output budget. Re-run 524288 reference with the instrumented service.",
+  "stage": "Development diagnostic on four catalog screenshots; no weight updates. Resolution changes only at inference.",
+  "followup": "If a resolution helps, confirm the setting on the earlier form tasks before adopting it."
+}

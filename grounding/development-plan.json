@@ -1,0 +1,20 @@
+{
+  "created_local_date": "2026-11-05",
+  "purpose": "Development follow-up after the first pilot; not a new blind test",
+  "baseline_diagnostic": {
+    "data": "data/val.jsonl", "limit": 128,
+    "parser": "compat-v2", "max_new_tokens": 128,
+    "models": ["base", "pilot-001"]
+  },
+  "development_run": {
+    "name": "clean-003", "data": "data/train-clean.jsonl",
+    "training_steps": 500, "gradient_accumulation": 2,
+    "learning_rate": 0.0001, "max_pixels": 524288, "seed": 42,
+    "memory_fraction": 0.5, "empty_cache_every": 1,
+    "replaces": "clean-002 interrupted due to VRAM pressure and severe slowdown; no completed checkpoint",
+    "restart_local_date": "2026-11-06",
+    "validation": "same 128-row validation subset, strict JSON and 32 generated tokens",
+    "test": "Do not rerun the observed pilot test to select this model"
+  },
+  "interpretation": "Both training data and budget change from pilot-001. This is development, not an isolated causal estimate of cleaning benefit. Browser cases are now development regressions, not unseen final tests."
+}

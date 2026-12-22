@@ -1,0 +1,474 @@
+{
+  "data": {
+    "unique_failures": 6,
+    "control_presentations": 200,
+    "correction_presentations": 200,
+    "original_shared": 100,
+    "correction_presentations_in_mixed": 100,
+    "train_runs": [
+      "correction-v1-baseline-offset-1100",
+      "correction-v1-baseline-offset-1400",
+      "correction-v1-baseline-offset-980",
+      "correction-v1-baseline-offset-hard0-1400",
+      "correction-v1-baseline-offset-hard0-980",
+      "correction-v1-baseline-offset-hard1-1400",
+      "correction-v1-baseline-offset-hard1-980",
+      "correction-v1-baseline-offset-hard2-1400",
+      "correction-v1-baseline-offset-hard2-980",
+      "correction-v1-baseline-stacked-1100",
+      "correction-v1-baseline-stacked-1400",
+      "correction-v1-baseline-stacked-980",
+      "correction-v1-baseline-stacked-hard0-1400",
+      "correction-v1-baseline-stacked-hard0-980",
+      "correction-v1-baseline-stacked-hard1-1400",
+      "correction-v1-baseline-stacked-hard1-980",
+      "correction-v1-baseline-stacked-hard2-1400",
+      "correction-v1-baseline-stacked-hard2-980"
+    ],
+    "dev_sha256": "2ffedfd907bf9741261787900d5c4adc0261eb1d4edd3f2bf81cbffd72892b61",
+    "control_sha256": "93a47d38ea7d4ea41d74b198579e61d7b3b9dced9c0c3b967451f538b13498c7",
+    "mixed_sha256": "c0f41d31ad57f449e48f60909d9135a490878437f1d33a9c749003dba2f84e2a",
+    "note": "Repeated failure sampling is intentional. This is one-round supervised error replay, not full DAgger or RL."
+  },
+  "offline": {
+    "baseline": {
+      "dev": {
+        "model": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "adapter": "outputs/clean-003/adapter",
+        "data": "data/correction-v1/dev-expanded.jsonl",
+        "data_sha256": "2ffedfd907bf9741261787900d5c4adc0261eb1d4edd3f2bf81cbffd72892b61",
+        "limit": 0,
+        "prompt": "Locate the UI element described below in the screenshot. Return ONLY a JSON array [x, y] for the center of the element. Coordinates are integers from 0 to 1000, normalized to the full image: top-left [0,0], bottom-right [1000,1000].\nTarget: {instruction}",
+        "max_pixels": 524288,
+        "max_new_tokens": 32,
+        "do_sample": false,
+        "parser": "strict",
+        "parser_version": 2,
+        "count": 36,
+        "hits": 35,
+        "accuracy": 0.9722222222222222,
+        "valid_format_rate": 1.0,
+        "mean_generation_seconds": 0.6826980041944416,
+        "peak_allocated_gib": 1.753190040588379,
+        "per_group": {
+          "reordered": {
+            "count": 18,
+            "accuracy": 0.9444444444444444
+          },
+          "reordered-hard": {
+            "count": 18,
+            "accuracy": 1.0
+          }
+        },
+        "note": "Offline point-in-box accuracy on our grouped split; not online task success, not an official benchmark score. Caption noise and pretraining exposure remain possible."
+      },
+      "public": {
+        "model": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "adapter": "outputs/clean-003/adapter",
+        "data": "data/val.jsonl",
+        "data_sha256": "13d830af40f452738ae840986e0c67ce1c3d7638b55846039f5aa10e6384fd60",
+        "limit": 128,
+        "prompt": "Locate the UI element described below in the screenshot. Return ONLY a JSON array [x, y] for the center of the element. Coordinates are integers from 0 to 1000, normalized to the full image: top-left [0,0], bottom-right [1000,1000].\nTarget: {instruction}",
+        "max_pixels": 524288,
+        "max_new_tokens": 32,
+        "do_sample": false,
+        "parser": "strict",
+        "parser_version": 2,
+        "count": 128,
+        "hits": 56,
+        "accuracy": 0.4375,
+        "valid_format_rate": 1.0,
+        "mean_generation_seconds": 0.5657374525312484,
+        "peak_allocated_gib": 1.7532896995544434,
+        "per_group": {
+          "grammarly": {
+            "count": 50,
+            "accuracy": 0.34
+          },
+          "terminal": {
+            "count": 12,
+            "accuracy": 0.16666666666666666
+          },
+          "linux_desktop": {
+            "count": 41,
+            "accuracy": 0.5853658536585366
+          },
+          "news": {
+            "count": 25,
+            "accuracy": 0.52
+          }
+        },
+        "note": "Offline point-in-box accuracy on our grouped split; not online task success, not an official benchmark score. Caption noise and pretraining exposure remain possible."
+      },
+      "replay": null
+    },
+    "control": {
+      "dev": {
+        "model": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "adapter": "outputs/correction-v1-control/adapter",
+        "data": "data/correction-v1/dev-expanded.jsonl",
+        "data_sha256": "2ffedfd907bf9741261787900d5c4adc0261eb1d4edd3f2bf81cbffd72892b61",
+        "limit": 0,
+        "prompt": "Locate the UI element described below in the screenshot. Return ONLY a JSON array [x, y] for the center of the element. Coordinates are integers from 0 to 1000, normalized to the full image: top-left [0,0], bottom-right [1000,1000].\nTarget: {instruction}",
+        "max_pixels": 524288,
+        "max_new_tokens": 32,
+        "do_sample": false,
+        "parser": "strict",
+        "parser_version": 2,
+        "count": 36,
+        "hits": 36,
+        "accuracy": 1.0,
+        "valid_format_rate": 1.0,
+        "mean_generation_seconds": 0.6726239950277804,
+        "peak_allocated_gib": 1.753190040588379,
+        "per_group": {
+          "reordered": {
+            "count": 18,
+            "accuracy": 1.0
+          },
+          "reordered-hard": {
+            "count": 18,
+            "accuracy": 1.0
+          }
+        },
+        "note": "Offline point-in-box accuracy on our grouped split; not online task success, not an official benchmark score. Caption noise and pretraining exposure remain possible."
+      },
+      "public": {
+        "model": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "adapter": "outputs/correction-v1-control/adapter",
+        "data": "data/val.jsonl",
+        "data_sha256": "13d830af40f452738ae840986e0c67ce1c3d7638b55846039f5aa10e6384fd60",
+        "limit": 128,
+        "prompt": "Locate the UI element described below in the screenshot. Return ONLY a JSON array [x, y] for the center of the element. Coordinates are integers from 0 to 1000, normalized to the full image: top-left [0,0], bottom-right [1000,1000].\nTarget: {instruction}",
+        "max_pixels": 524288,
+        "max_new_tokens": 32,
+        "do_sample": false,
+        "parser": "strict",
+        "parser_version": 2,
+        "count": 128,
+        "hits": 56,
+        "accuracy": 0.4375,
+        "valid_format_rate": 1.0,
+        "mean_generation_seconds": 0.6245074598281297,
+        "peak_allocated_gib": 1.7532896995544434,
+        "per_group": {
+          "grammarly": {
+            "count": 50,
+            "accuracy": 0.36
+          },
+          "terminal": {
+            "count": 12,
+            "accuracy": 0.16666666666666666
+          },
+          "linux_desktop": {
+            "count": 41,
+            "accuracy": 0.5853658536585366
+          },
+          "news": {
+            "count": 25,
+            "accuracy": 0.48
+          }
+        },
+        "note": "Offline point-in-box accuracy on our grouped split; not online task success, not an official benchmark score. Caption noise and pretraining exposure remain possible."
+      },
+      "replay": {
+        "model": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "adapter": "outputs/correction-v1-control/adapter",
+        "data": "data/correction-failures.jsonl",
+        "data_sha256": "118c25fefaa2dc5594171d486595f05d3607c77c6e9ea450bc70062389a4f228",
+        "limit": 0,
+        "prompt": "Locate the UI element described below in the screenshot. Return ONLY a JSON array [x, y] for the center of the element. Coordinates are integers from 0 to 1000, normalized to the full image: top-left [0,0], bottom-right [1000,1000].\nTarget: {instruction}",
+        "max_pixels": 524288,
+        "max_new_tokens": 32,
+        "do_sample": false,
+        "parser": "strict",
+        "parser_version": 2,
+        "count": 6,
+        "hits": 2,
+        "accuracy": 0.3333333333333333,
+        "valid_format_rate": 1.0,
+        "mean_generation_seconds": 0.7385728643333209,
+        "peak_allocated_gib": 1.7463650703430176,
+        "per_group": {
+          "correction_offset": {
+            "count": 4,
+            "accuracy": 0.25
+          },
+          "correction_stacked": {
+            "count": 2,
+            "accuracy": 0.5
+          }
+        },
+        "note": "Offline point-in-box accuracy on our grouped split; not online task success, not an official benchmark score. Caption noise and pretraining exposure remain possible."
+      }
+    },
+    "mixed": {
+      "dev": {
+        "model": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "adapter": "outputs/correction-v1-mixed/adapter",
+        "data": "data/correction-v1/dev-expanded.jsonl",
+        "data_sha256": "2ffedfd907bf9741261787900d5c4adc0261eb1d4edd3f2bf81cbffd72892b61",
+        "limit": 0,
+        "prompt": "Locate the UI element described below in the screenshot. Return ONLY a JSON array [x, y] for the center of the element. Coordinates are integers from 0 to 1000, normalized to the full image: top-left [0,0], bottom-right [1000,1000].\nTarget: {instruction}",
+        "max_pixels": 524288,
+        "max_new_tokens": 32,
+        "do_sample": false,
+        "parser": "strict",
+        "parser_version": 2,
+        "count": 36,
+        "hits": 35,
+        "accuracy": 0.9722222222222222,
+        "valid_format_rate": 1.0,
+        "mean_generation_seconds": 0.6366814993055654,
+        "peak_allocated_gib": 1.753190040588379,
+        "per_group": {
+          "reordered": {
+            "count": 18,
+            "accuracy": 0.9444444444444444
+          },
+          "reordered-hard": {
+            "count": 18,
+            "accuracy": 1.0
+          }
+        },
+        "note": "Offline point-in-box accuracy on our grouped split; not online task success, not an official benchmark score. Caption noise and pretraining exposure remain possible."
+      },
+      "public": {
+        "model": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "adapter": "outputs/correction-v1-mixed/adapter",
+        "data": "data/val.jsonl",
+        "data_sha256": "13d830af40f452738ae840986e0c67ce1c3d7638b55846039f5aa10e6384fd60",
+        "limit": 128,
+        "prompt": "Locate the UI element described below in the screenshot. Return ONLY a JSON array [x, y] for the center of the element. Coordinates are integers from 0 to 1000, normalized to the full image: top-left [0,0], bottom-right [1000,1000].\nTarget: {instruction}",
+        "max_pixels": 524288,
+        "max_new_tokens": 32,
+        "do_sample": false,
+        "parser": "strict",
+        "parser_version": 2,
+        "count": 128,
+        "hits": 55,
+        "accuracy": 0.4296875,
+        "valid_format_rate": 0.9921875,
+        "mean_generation_seconds": 0.613017414328108,
+        "peak_allocated_gib": 1.7532896995544434,
+        "per_group": {
+          "grammarly": {
+            "count": 50,
+            "accuracy": 0.38
+          },
+          "terminal": {
+            "count": 12,
+            "accuracy": 0.08333333333333333
+          },
+          "linux_desktop": {
+            "count": 41,
+            "accuracy": 0.5609756097560976
+          },
+          "news": {
+            "count": 25,
+            "accuracy": 0.48
+          }
+        },
+        "note": "Offline point-in-box accuracy on our grouped split; not online task success, not an official benchmark score. Caption noise and pretraining exposure remain possible."
+      },
+      "replay": {
+        "model": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "adapter": "outputs/correction-v1-mixed/adapter",
+        "data": "data/correction-failures.jsonl",
+        "data_sha256": "118c25fefaa2dc5594171d486595f05d3607c77c6e9ea450bc70062389a4f228",
+        "limit": 0,
+        "prompt": "Locate the UI element described below in the screenshot. Return ONLY a JSON array [x, y] for the center of the element. Coordinates are integers from 0 to 1000, normalized to the full image: top-left [0,0], bottom-right [1000,1000].\nTarget: {instruction}",
+        "max_pixels": 524288,
+        "max_new_tokens": 32,
+        "do_sample": false,
+        "parser": "strict",
+        "parser_version": 2,
+        "count": 6,
+        "hits": 6,
+        "accuracy": 1.0,
+        "valid_format_rate": 1.0,
+        "mean_generation_seconds": 0.7471330161667235,
+        "peak_allocated_gib": 1.7463650703430176,
+        "per_group": {
+          "correction_offset": {
+            "count": 4,
+            "accuracy": 1.0
+          },
+          "correction_stacked": {
+            "count": 2,
+            "accuracy": 1.0
+          }
+        },
+        "note": "Offline point-in-box accuracy on our grouped split; not online task success, not an official benchmark score. Caption noise and pretraining exposure remain possible."
+      }
+    }
+  },
+  "online": {
+    "baseline": [
+      {
+        "layout": "reordered",
+        "width": 980,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered",
+        "width": 1100,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered",
+        "width": 1400,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 980,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 1100,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 1400,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      }
+    ],
+    "control": [
+      {
+        "layout": "reordered",
+        "width": 980,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered",
+        "width": 1100,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered",
+        "width": 1400,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 980,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 1100,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 1400,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      }
+    ],
+    "mixed": [
+      {
+        "layout": "reordered",
+        "width": 980,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered",
+        "width": 1100,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered",
+        "width": 1400,
+        "success": false,
+        "steps": 7,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 980,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 1100,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      },
+      {
+        "layout": "reordered-hard",
+        "width": 1400,
+        "success": true,
+        "steps": 6,
+        "browser_version": "157.0.4341.42"
+      }
+    ]
+  },
+  "training": {
+    "control": {
+      "completed_steps": 100,
+      "microbatches": 200,
+      "first_batch_loss": 0.859811395406723,
+      "last_batch_loss": 0.9324113428592682,
+      "checked_parameter": "base_model.model.model.language_model.layers.0.linear_attn.out_proj.lora_B.default.weight",
+      "max_abs_parameter_change": 0.0012074874248355627,
+      "peak_allocated_gib": 3.6944990158081055,
+      "peak_reserved_gib": 4.865234375,
+      "seconds": 149.24974254199992,
+      "note": "Training loss uses different batches; it is not held-out accuracy. Optimizer state is not saved; this is a finished fixed-budget run, not a resumable checkpoint."
+    },
+    "mixed": {
+      "completed_steps": 100,
+      "microbatches": 200,
+      "first_batch_loss": 0.8931975364685059,
+      "last_batch_loss": 1.0064546167850494,
+      "checked_parameter": "base_model.model.model.language_model.layers.0.linear_attn.out_proj.lora_B.default.weight",
+      "max_abs_parameter_change": 0.0013518185587599874,
+      "peak_allocated_gib": 3.6944990158081055,
+      "peak_reserved_gib": 4.888671875,
+      "seconds": 134.76719687000002,
+      "note": "Training loss uses different batches; it is not held-out accuracy. Optimizer state is not saved; this is a finished fixed-budget run, not a resumable checkpoint."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "epochs": 1,
+  "unique_training_rows": 5738,
+  "completed_steps": 2869,
+  "microbatches": 5738,
+  "first_batch_loss": 1.3717690706253052,
+  "last_batch_loss": 0.37235450744628906,
+  "checked_parameter": "base_model.model.model.language_model.layers.0.linear_attn.out_proj.lora_B.default.weight",
+  "max_abs_parameter_change": 0.0009398460388183594,
+  "peak_allocated_gib": 3.712759017944336,
+  "peak_reserved_gib": 4.88671875,
+  "seconds": 4004.929040379,
+  "effective_training_seconds": 3817.039041895,
+  "resumed_seconds": 1175.459042111,
+  "recovered_from_step": 2000,
+  "discarded_unsaved_steps": 143,
+  "actual_compute_updates_including_discarded": 3012,
+  "effective_log": "epoch-effective.jsonl",
+  "note": "Training loss uses different batches; it is not held-out accuracy. Periodic recovery snapshots include optimizer and RNG state; final output is the completed one-epoch adapter."
+}

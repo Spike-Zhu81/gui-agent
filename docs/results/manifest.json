@@ -1,0 +1,365 @@
+{
+  "frozen_utc": "2026-12-04T06:45:07Z",
+  "winner": "full-epoch-001",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "adapter_sha256": "6fa6235b06456a90b61ab8115120b52a569c4172b0164194716e9f7f077b8f7d",
+  "selection_rule": {
+    "primary": "micro pooled compatible hits / 692",
+    "tie_breakers": [
+      "public-validation compatible hits",
+      "pooled strict-format count",
+      "fixed candidate order: base, clean-003, low-lr-mixed, full-epoch-001"
+    ],
+    "browser_role": "32 cases at 524288, full-epoch-001 only; report separately, not used to select"
+  },
+  "ranked_candidates": [
+    {
+      "candidate": "full-epoch-001",
+      "priority": 3,
+      "count": 692,
+      "hits": 337,
+      "hit_rate": 0.4869942196531792,
+      "strict_format_count": 688,
+      "public_hits": 291,
+      "dev_hits": 46,
+      "results": {
+        "public": {
+          "candidate": "full-epoch-001",
+          "split": "public",
+          "model": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "adapter_sha256": "6fa6235b06456a90b61ab8115120b52a569c4172b0164194716e9f7f077b8f7d",
+          "data_sha256": "5fa39d3cb56af7faf362317f0d57f41c3c8591de9a785275ad2874f53f6bf2c4",
+          "prompt_sha256": "d472a799d9ab2ff4446a939250e56d1c58bf01a8b264e28c71f4cb136a617f0c",
+          "protocol": {
+            "parser": "compat-v2",
+            "max_new_tokens": 128,
+            "do_sample": false,
+            "max_pixels": 524288,
+            "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+            "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+          },
+          "count": 628,
+          "strict_format_count": 624,
+          "strict_format_rate": 0.9936305732484076,
+          "compatible_count": 624,
+          "compatible_rate": 0.9936305732484076,
+          "strict_hits": 291,
+          "hits": 291,
+          "hit_rate": 0.46337579617834396,
+          "peak_allocated_gib": 1.7533020973205566,
+          "peak_reserved_gib": 1.818359375,
+          "wall_seconds": 435.41339544299996,
+          "predictions_sha256": "c481f20eb57766b0bc0275ce1ff15d75207a13fec2023426c30c913c2e76f0dc",
+          "completed": true
+        },
+        "dev": {
+          "candidate": "full-epoch-001",
+          "split": "dev",
+          "model": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "adapter_sha256": "6fa6235b06456a90b61ab8115120b52a569c4172b0164194716e9f7f077b8f7d",
+          "data_sha256": "5ca3be21525233e2f2f9d792c788d84b3d73fa7620311c90dd93c3765dc99cf3",
+          "prompt_sha256": "d472a799d9ab2ff4446a939250e56d1c58bf01a8b264e28c71f4cb136a617f0c",
+          "protocol": {
+            "parser": "compat-v2",
+            "max_new_tokens": 128,
+            "do_sample": false,
+            "max_pixels": 524288,
+            "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+            "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+          },
+          "count": 64,
+          "strict_format_count": 64,
+          "strict_format_rate": 1.0,
+          "compatible_count": 64,
+          "compatible_rate": 1.0,
+          "strict_hits": 46,
+          "hits": 46,
+          "hit_rate": 0.71875,
+          "peak_allocated_gib": 1.7533302307128906,
+          "peak_reserved_gib": 1.818359375,
+          "wall_seconds": 45.88607653700001,
+          "predictions_sha256": "e812af13cd9e239c141557e5d3cc2198dc3d47d3d80dfb480156115ee3f9a5f4",
+          "completed": true
+        }
+      }
+    },
+    {
+      "candidate": "low-lr-mixed",
+      "priority": 2,
+      "count": 692,
+      "hits": 333,
+      "hit_rate": 0.48121387283236994,
+      "strict_format_count": 692,
+      "public_hits": 286,
+      "dev_hits": 47,
+      "results": {
+        "public": {
+          "candidate": "low-lr-mixed",
+          "split": "public",
+          "model": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "adapter_sha256": "1625b84aad522a456abaa8368e7161b3425f3cc75039cb586b5c36b4e954dd25",
+          "data_sha256": "5fa39d3cb56af7faf362317f0d57f41c3c8591de9a785275ad2874f53f6bf2c4",
+          "prompt_sha256": "d472a799d9ab2ff4446a939250e56d1c58bf01a8b264e28c71f4cb136a617f0c",
+          "protocol": {
+            "parser": "compat-v2",
+            "max_new_tokens": 128,
+            "do_sample": false,
+            "max_pixels": 524288,
+            "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+            "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+          },
+          "count": 628,
+          "strict_format_count": 628,
+          "strict_format_rate": 1.0,
+          "compatible_count": 628,
+          "compatible_rate": 1.0,
+          "strict_hits": 286,
+          "hits": 286,
+          "hit_rate": 0.4554140127388535,
+          "peak_allocated_gib": 1.7533020973205566,
+          "peak_reserved_gib": 1.818359375,
+          "wall_seconds": 409.712028476,
+          "predictions_sha256": "7f90dfdea63e62c4d7f1e7405a0da96c15fbbf0d9050986cd8a23183ac6afeb0",
+          "completed": true
+        },
+        "dev": {
+          "candidate": "low-lr-mixed",
+          "split": "dev",
+          "model": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "adapter_sha256": "1625b84aad522a456abaa8368e7161b3425f3cc75039cb586b5c36b4e954dd25",
+          "data_sha256": "5ca3be21525233e2f2f9d792c788d84b3d73fa7620311c90dd93c3765dc99cf3",
+          "prompt_sha256": "d472a799d9ab2ff4446a939250e56d1c58bf01a8b264e28c71f4cb136a617f0c",
+          "protocol": {
+            "parser": "compat-v2",
+            "max_new_tokens": 128,
+            "do_sample": false,
+            "max_pixels": 524288,
+            "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+            "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+          },
+          "count": 64,
+          "strict_format_count": 64,
+          "strict_format_rate": 1.0,
+          "compatible_count": 64,
+          "compatible_rate": 1.0,
+          "strict_hits": 47,
+          "hits": 47,
+          "hit_rate": 0.734375,
+          "peak_allocated_gib": 1.7533302307128906,
+          "peak_reserved_gib": 1.818359375,
+          "wall_seconds": 46.31319353499998,
+          "predictions_sha256": "89e5ae197b6bd77e744b817f3db431fcdc13e6d7ac4606d20cc2f68ea07594f2",
+          "completed": true
+        }
+      }
+    },
+    {
+      "candidate": "clean-003",
+      "priority": 1,
+      "count": 692,
+      "hits": 327,
+      "hit_rate": 0.4725433526011561,
+      "strict_format_count": 692,
+      "public_hits": 286,
+      "dev_hits": 41,
+      "results": {
+        "public": {
+          "candidate": "clean-003",
+          "split": "public",
+          "model": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "adapter_sha256": "30863679414a33e9e798bd610ccf7b6bcc8219f8e6a2f220c28eaf5d1bdeb40d",
+          "data_sha256": "5fa39d3cb56af7faf362317f0d57f41c3c8591de9a785275ad2874f53f6bf2c4",
+          "prompt_sha256": "d472a799d9ab2ff4446a939250e56d1c58bf01a8b264e28c71f4cb136a617f0c",
+          "protocol": {
+            "parser": "compat-v2",
+            "max_new_tokens": 128,
+            "do_sample": false,
+            "max_pixels": 524288,
+            "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+            "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+          },
+          "count": 628,
+          "strict_format_count": 628,
+          "strict_format_rate": 1.0,
+          "compatible_count": 628,
+          "compatible_rate": 1.0,
+          "strict_hits": 286,
+          "hits": 286,
+          "hit_rate": 0.4554140127388535,
+          "peak_allocated_gib": 1.7533020973205566,
+          "peak_reserved_gib": 1.818359375,
+          "wall_seconds": 450.56327574700003,
+          "predictions_sha256": "0fcd4135078b4d0e7432b293e073cc87c0d9be31a21aa008c25e857a7cf9ac10",
+          "completed": true
+        },
+        "dev": {
+          "candidate": "clean-003",
+          "split": "dev",
+          "model": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "adapter_sha256": "30863679414a33e9e798bd610ccf7b6bcc8219f8e6a2f220c28eaf5d1bdeb40d",
+          "data_sha256": "5ca3be21525233e2f2f9d792c788d84b3d73fa7620311c90dd93c3765dc99cf3",
+          "prompt_sha256": "d472a799d9ab2ff4446a939250e56d1c58bf01a8b264e28c71f4cb136a617f0c",
+          "protocol": {
+            "parser": "compat-v2",
+            "max_new_tokens": 128,
+            "do_sample": false,
+            "max_pixels": 524288,
+            "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+            "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+          },
+          "count": 64,
+          "strict_format_count": 64,
+          "strict_format_rate": 1.0,
+          "compatible_count": 64,
+          "compatible_rate": 1.0,
+          "strict_hits": 41,
+          "hits": 41,
+          "hit_rate": 0.640625,
+          "peak_allocated_gib": 1.7533302307128906,
+          "peak_reserved_gib": 1.818359375,
+          "wall_seconds": 48.728713925999955,
+          "predictions_sha256": "6986a4ae94fd31884e12af856e3ab87031ceda27abd39491b5cc449e7810c38d",
+          "completed": true
+        }
+      }
+    },
+    {
+      "candidate": "base",
+      "priority": 0,
+      "count": 692,
+      "hits": 168,
+      "hit_rate": 0.24277456647398843,
+      "strict_format_count": 132,
+      "public_hits": 137,
+      "dev_hits": 31,
+      "results": {
+        "public": {
+          "candidate": "base",
+          "split": "public",
+          "model": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "adapter_sha256": null,
+          "data_sha256": "5fa39d3cb56af7faf362317f0d57f41c3c8591de9a785275ad2874f53f6bf2c4",
+          "prompt_sha256": "d472a799d9ab2ff4446a939250e56d1c58bf01a8b264e28c71f4cb136a617f0c",
+          "protocol": {
+            "parser": "compat-v2",
+            "max_new_tokens": 128,
+            "do_sample": false,
+            "max_pixels": 524288,
+            "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+            "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+          },
+          "count": 628,
+          "strict_format_count": 132,
+          "strict_format_rate": 0.21019108280254778,
+          "compatible_count": 347,
+          "compatible_rate": 0.552547770700637,
+          "strict_hits": 44,
+          "hits": 137,
+          "hit_rate": 0.21815286624203822,
+          "peak_allocated_gib": 1.734541416168213,
+          "peak_reserved_gib": 1.80078125,
+          "wall_seconds": 861.262989259,
+          "predictions_sha256": "4d4ce4c79e567ceba1268211f0490dde741d4e8847984e8ebb17b06a5086a3cb",
+          "completed": true
+        },
+        "dev": {
+          "candidate": "base",
+          "split": "dev",
+          "model": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "adapter_sha256": null,
+          "data_sha256": "5ca3be21525233e2f2f9d792c788d84b3d73fa7620311c90dd93c3765dc99cf3",
+          "prompt_sha256": "d472a799d9ab2ff4446a939250e56d1c58bf01a8b264e28c71f4cb136a617f0c",
+          "protocol": {
+            "parser": "compat-v2",
+            "max_new_tokens": 128,
+            "do_sample": false,
+            "max_pixels": 524288,
+            "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+            "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+          },
+          "count": 64,
+          "strict_format_count": 0,
+          "strict_format_rate": 0.0,
+          "compatible_count": 64,
+          "compatible_rate": 1.0,
+          "strict_hits": 0,
+          "hits": 31,
+          "hit_rate": 0.484375,
+          "peak_allocated_gib": 1.7344579696655273,
+          "peak_reserved_gib": 1.798828125,
+          "wall_seconds": 107.8759816569999,
+          "predictions_sha256": "12613a5e4a25970dd899cedc5e05211b5313a020615dd91affe26bd4bbf4ab7d",
+          "completed": true
+        }
+      }
+    }
+  ],
+  "evaluation_protocol": {
+    "parser": "compat-v2",
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "max_pixels": 524288,
+    "strict_format": "Bare JSON array of exactly two integer coordinates in [0,1000], excluding bools; no markdown or prose.",
+    "metric": "point-in-reference-box; denominator includes all samples and invalid predictions"
+  },
+  "plan_sha256": "14763e917dd65cf2fa9a1a90a5cff28aa97866fc03659a782d825b58e20c0591",
+  "source_manifest_sha256": "bfadc1bb694b6ca9a36088951e1c9caabbc1badf8deaf09994961d46e818b691",
+  "validation_artifacts": {
+    "base-public": {
+      "summary_sha256": "041ac9c22ba55a0763e5f8989bebc23b7473ce6e8c233299520b3d36e975b371",
+      "predictions_sha256": "4d4ce4c79e567ceba1268211f0490dde741d4e8847984e8ebb17b06a5086a3cb"
+    },
+    "base-dev": {
+      "summary_sha256": "4ff7f91be93a7ad7ce5bc4835942c63247b956ec7d95b087d75772a226f26aa7",
+      "predictions_sha256": "12613a5e4a25970dd899cedc5e05211b5313a020615dd91affe26bd4bbf4ab7d"
+    },
+    "clean-003-public": {
+      "summary_sha256": "a3803a735840a4803b6dab9cca8c909b0767cbb0fb82386b3ebfe7f84767695c",
+      "predictions_sha256": "0fcd4135078b4d0e7432b293e073cc87c0d9be31a21aa008c25e857a7cf9ac10"
+    },
+    "clean-003-dev": {
+      "summary_sha256": "5bfa7fef9af813c3a424c4a787ca98c7148a15ce0980b70001236d12de0452ef",
+      "predictions_sha256": "6986a4ae94fd31884e12af856e3ab87031ceda27abd39491b5cc449e7810c38d"
+    },
+    "low-lr-mixed-public": {
+      "summary_sha256": "8a8462c713fc3bb1c8f251710f86e89a83dc4b2b9ac8972b2699c755230e1ee4",
+      "predictions_sha256": "7f90dfdea63e62c4d7f1e7405a0da96c15fbbf0d9050986cd8a23183ac6afeb0"
+    },
+    "low-lr-mixed-dev": {
+      "summary_sha256": "98bf42d9addaf4da068cb860fec5323a02589c20a653b41ffd014c786987fc2d",
+      "predictions_sha256": "89e5ae197b6bd77e744b817f3db431fcdc13e6d7ac4606d20cc2f68ea07594f2"
+    },
+    "full-epoch-001-public": {
+      "summary_sha256": "6a8a232c091c21fc6efe83837c52a027b79e8bb4d7ce2d21ed37c3b94dc6b5f1",
+      "predictions_sha256": "c481f20eb57766b0bc0275ce1ff15d75207a13fec2023426c30c913c2e76f0dc"
+    },
+    "full-epoch-001-dev": {
+      "summary_sha256": "9a5d232cf1263f68578a47ca1775af2366e2496fe182180905f82434664b6b82",
+      "predictions_sha256": "e812af13cd9e239c141557e5d3cc2198dc3d47d3d80dfb480156115ee3f9a5f4"
+    }
+  },
+  "browser_summary_sha256": "9cd68a2dae9988effa5472aadc25003757e5232bc1e12b5d4ab0406f11fb5984",
+  "browser_used_in_selection": false,
+  "test_policy": {
+    "no_test_access_during_validation": true,
+    "only_after_frozen_manifest": true,
+    "models": [
+      "base",
+      "frozen_winner"
+    ],
+    "one_run_per_unique_model": true,
+    "if_winner_is_base": "Run base once and alias the identical result; do not rerun.",
+    "no_test_based_tuning": true,
+    "historical_exposure": "Previously evaluated first 256 public test records with base and pilot-001. Full test cannot truthfully be described as never observed."
+  },
+  "test_data_opened_by_selection": false
+}

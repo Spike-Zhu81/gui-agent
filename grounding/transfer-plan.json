@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-17",
+  "suite": "transfer-development-v1",
+  "split": "development",
+  "weights_updated": false,
+  "max_pixels": [
+    524288,
+    1048576
+  ],
+  "widths": [
+    980,
+    1400
+  ],
+  "height": 800,
+  "orders": [
+    0,
+    1
+  ],
+  "budget_per_case": 1,
+  "count": 32,
+  "adapter_sha256": "30863679414a33e9e798bd610ccf7b6bcc8219f8e6a2f220c28eaf5d1bdeb40d",
+  "parser": "compat",
+  "max_new_tokens": 128,
+  "templates": [
+    {
+      "id": "cards",
+      "page": "transfer_cards.html",
+      "targets": [
+        [
+          "release",
+          "Release planning"
+        ],
+        [
+          "design",
+          "Design review"
+        ],
+        [
+          "research",
+          "Customer research"
+        ],
+        [
+          "budget",
+          "Budget forecast"
+        ]
+      ],
+      "instruction": "The Open button on the project card titled \"{name}\".",
+      "action": "open"
+    },
+    {
+      "id": "settings",
+      "page": "transfer_settings.html",
+      "targets": [
+        [
+          "security",
+          "Security alerts"
+        ],
+        [
+          "weekly",
+          "Weekly summary"
+        ],
+        [
+          "reminders",
+          "Task reminders"
+        ],
+        [
+          "news",
+          "Product news"
+        ]
+      ],
+      "instruction": "The toggle switch for \"{name}\".",
+      "action": "enable"
+    }
+  ],
+  "controls": "Freeze pages, task texts and order before model runs. Oracle must pass all 32 cases. One click only. No retries, fallback or training. Never send DOM labels to the model.",
+  "interpretation": "Two new synthetic templates, eight screenshots, 32 target instructions. They become development evidence after this run, not an untouched final test. No claim of unseen base-model pretraining distribution.",
+  "page_sha256": {
+    "transfer_cards.html": "4b799f4f7b58582f981e86f2f0b920d66ce3f5ffda289d48a726941855e67d3c",
+    "transfer_settings.html": "afb4348f1cb29ae8ab07f90feb89a3ccdc7cad899ee0fb9a8a9ba6990626ca9a"
+  }
+}

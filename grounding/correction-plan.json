@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-07",
+  "question": "Does replaying verified localization mistakes improve a held-out synthetic layout relative to equal-budget ordinary continuation?",
+  "initial_adapter": "outputs/clean-003/adapter",
+  "train_layouts": ["stacked", "offset"],
+  "development_layout": "reordered",
+  "widths": [980, 1100, 1400],
+  "arms": {
+    "control": "200 original training examples",
+    "correction": "100 shared original examples + 100 presentations sampled from unique training-layout localization failures"
+  },
+  "updates": 100,
+  "gradient_accumulation": 2,
+  "learning_rate": 0.00005,
+  "seed": 73,
+  "max_pixels": 524288,
+  "parser": "strict",
+  "max_new_tokens": 32,
+  "metrics": ["point-in-box on 18 frozen development probes", "exact form submission at all 3 development widths", "existing public validation128 as regression diagnostic"],
+  "rules": ["Freeze development probes before training", "Never train on development or public validation/test", "Both arms start from identical adapter weights with fresh optimizer", "Do not change budgets after observing results", "DOM labels used only for correction and evaluation, never supplied to locator", "Synthetic CSS layout transfer only; no claim of independent website generalization", "If no localization failures are collected, do not fabricate correction samples"]
+}

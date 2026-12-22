@@ -1,0 +1,35 @@
+{
+  "status": "experimental candidate with observed regressions; do not replace global defaults",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "adapter": "outputs/clean-003/adapter",
+  "adapter_sha256": "30863679414a33e9e798bd610ccf7b6bcc8219f8e6a2f220c28eaf5d1bdeb40d",
+  "max_pixels": 1048576,
+  "training_max_pixels": 524288,
+  "parser": "compat",
+  "max_new_tokens": 128,
+  "evidence": "RESOLUTION_REPORT.md",
+  "note": "Explicit experimental configuration only, not automatically loaded by serve.py. Higher resolution is not uniformly better. Keep original defaults and compare the unadapted base model before further training.",
+  "followup_evidence": "TRANSFER_REPORT.md",
+  "transfer_results": {
+    "524288": 31,
+    "1048576": 30,
+    "count": 32,
+    "high_resolution_regressions": 2,
+    "high_resolution_fixes": 1
+  },
+  "base_comparison_evidence": "TRANSFER_BASE_REPORT.md",
+  "adjacent_candidate": {
+    "adapter": "outputs/adjacent-v1-mixed/adapter",
+    "status": "specialist candidate; not adopted because public validation regressed",
+    "offline_report": "ADJACENT_REPORT.md",
+    "browser_report": "ADJACENT_BROWSER_REPORT.md",
+    "default_adapter_unchanged": true
+  },
+  "low_lr_candidate": {
+    "adapter": "outputs/adjacent-low-lr-v1-mixed/adapter",
+    "adapter_sha256": "1625b84aad522a456abaa8368e7161b3425f3cc75039cb586b5c36b4e954dd25",
+    "status": "balanced development candidate; independent page validation pending",
+    "report": "LOW_LR_REPORT.md",
+    "default_adapter_unchanged": true
+  }
+}

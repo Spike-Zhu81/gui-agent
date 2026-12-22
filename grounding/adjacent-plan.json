@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-17",
+  "stage": "adjacent-v1 matched-budget continuation",
+  "initial_adapter": "outputs/clean-003/adapter",
+  "initial_adapter_sha256": "30863679414a33e9e798bd610ccf7b6bcc8219f8e6a2f220c28eaf5d1bdeb40d",
+  "steps": 100,
+  "accum": 2,
+  "lr": 5e-05,
+  "seed": 109,
+  "max_pixels": 524288,
+  "memory_fraction": 0.5,
+  "empty_cache_every": 1,
+  "control": "200 distinct original train-clean examples",
+  "mixed": "100 shared original examples plus 100 distinct synthetic instructions covering 48 train screenshots",
+  "evaluations": {
+    "new_layout_dev": "data/adjacent-v1/dev.jsonl (64 instructions, 8 images)",
+    "public_val": "first 128 rows of data/val.jsonl",
+    "parser": "strict",
+    "max_new_tokens": 32
+  },
+  "files": {
+    "data/adjacent-v1-control.jsonl": "1247731b2634542bb2608527c94caa298e7a019484b286b938196bcfc4d6b8bd",
+    "data/adjacent-v1-mixed.jsonl": "51d9fe8b3054fac7a095a20b43689b250eb336af4852c1cd7c2299e1e7f322e4",
+    "data/adjacent-v1/dev.jsonl": "77e52be8e4a54918cf2279afe8a83ffe35853200c7ce048f08983c50a1bc1bc9",
+    "data/adjacent-v1/manifest.json": "2b7da8327f0954683482315e49a84280cafbef9f2bd5010915b5337abc64fe73",
+    "data/val.jsonl": "13d830af40f452738ae840986e0c67ce1c3d7638b55846039f5aa10e6384fd60",
+    "train.py": "1fea61f2916f1cdb680c5399c5eb13ff8eb14441468026e3c8e7f9be9b832690",
+    "evaluate.py": "5aaa5d389af2a9a35cfa9a5ef6c6bb92d05ed3de5f322dcea25897e0056337c1",
+    "common.py": "ff7893c20ac28047eb20e9c0d209b02c43fcc0c1879f1bf6a2199fc64bb1bfb5"
+  },
+  "acceptance": "Compare mixed against both initial clean-003 and equal-budget control. Report improvements and regressions on both validation sets. Do not replace the default adapter until actual browser regression checks also pass.",
+  "limits": "One fixed seed and small budget. Layout-family split of synthetic pages, not independent real websites. Public final test is not evaluated. No training examples from existing transfer/catalog evaluation screenshots. Final new template remains unbuilt and unevaluated."
+}
