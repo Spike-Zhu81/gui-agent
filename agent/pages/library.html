@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio · City lending library</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#233f38;background:#f8f5ee;font:16px/1.45 "Segoe UI",sans-serif}
+header,main,footer{width:min(1080px,91%);margin:auto}
+header,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:88px;border-bottom:1px solid #c6cabf}
+.word{font:700 35px Georgia,serif;letter-spacing:-1.6px;display:flex;align-items:center;gap:12px}
+.word i{display:block;background:#28574b;width:25px;height:31px;border-radius:2px 8px 8px 2px;transform:skewY(-9deg);box-shadow:-4px -2px #f8f5ee,-7px 0 #c36a45}
+.mini{font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
+main{margin-top:38px;min-height:522px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;margin:0;line-height:1.15}
+h1{font-size:45px;letter-spacing:-1.2px}h2{font-size:33px;letter-spacing:-.6px}h3{font-size:22px}
+p{color:#54685e;margin:11px 0 24px}
+.panel{background:#fffdfa;border:1px solid #d6d8ca;padding:33px 38px;border-radius:8px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);align-items:center;overflow:hidden}
+.hero h1{margin:17px 0 12px}
+.hero .mini,.topic{color:#9c5134}
+.hero svg{width:100%;display:block}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+button,select,input{font:600 16px "Segoe UI",sans-serif;color:#203e35;border:1px solid #9baea2;background:white;border-radius:6px;height:52px}
+select,input{width:100%;min-width:0;padding:0 14px;font-weight:400}
+button{cursor:pointer;padding:0 28px;white-space:nowrap;color:white;background:#27584a;border-color:#27584a}
+button:hover:enabled{background:#163e33;color:white}button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid #c38541;outline-offset:3px}
+.row{gap:12px}.notes{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:32px;border-top:1px solid #c6cabf;padding-top:25px}
+.note{display:flex;align-items:center;gap:16px}.note b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e2e8df}
+small{display:block;margin-top:6px;color:#65776b;font-size:14px}
+.list{display:grid;gap:12px}
+.book{padding:13px 20px;display:flex;align-items:center;gap:24px;background:#fffdfa;border:1px solid #d6d8ca;border-radius:7px}
+.book button{min-width:195px}.book div:last-of-type{flex:1}
+.cover{flex:none;position:relative;background:var(--ink);color:#fff5cc;width:75px;height:92px;box-shadow:inset 5px 0 #0002,2px 2px 0 #c0baa9;border-radius:2px 4px 4px 2px;display:grid;place-items:center;overflow:hidden}
+.cover:before,.cover:after{content:"";position:absolute;width:58%;aspect-ratio:1;border-radius:50%;border:2px solid currentColor;top:16%;left:12%}
+.cover:after{left:32%;top:35%}
+.request{display:grid;grid-template-columns:36% 1fr;gap:36px;align-items:stretch}
+.jacket{background:#e7eadd;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:8px;text-align:center;padding:20px}
+.jacket .cover{width:118px;height:153px;margin-bottom:25px}
+.field{margin-bottom:22px}.tools{justify-content:flex-end;border-top:1px solid #d6d8ca;padding-top:22px;margin-top:26px}
+.secondary{background:transparent;color:#27584a}
+dialog{width:485px;padding:34px;color:#203e35;background:#fffdfa;border:0;border-radius:10px;box-shadow:0 30px 90px #0e2f2740}
+dialog::backdrop{background:#14251fe3}
+dl{margin:16px 0 0}
+dl div{display:flex;justify-content:space-between;border-top:1px solid #d6d8ca;padding:17px 0;gap:15px}
+dt{color:#55695e}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+footer{border-top:1px solid #c6cabf;padding:19px 0;color:#627368;font-size:14px}
+</style>
+<header><div class="word"><i></i>Folio</div><span class="mini">City lending library</span><span>Reader services</span></header>
+<main></main>
+<footer><span>Folio &nbsp; / &nbsp; Library desk</span><span>Local demonstration</span></footer>
+<script>
+'use strict';
+const root=document.querySelector('main');
+const books=[
+ ['Ocean Atlas','Marine science','Illustrated reference · 288 pages','#306c7a'],
+ ['City Light','Architecture','Photography · 176 pages','#a85537'],
+ ['Quiet Forest','Natural history','Field guide · 224 pages','#42624d']
+];
+const $=id=>document.getElementById(id),go=page=>location.assign('/library/'+page);
+const store=localStorage,stage=location.pathname.split('/').pop();
+function bookCover(book){return '<div aria-hidden="true" class="cover" style="--ink:'+book[3]+'"></div>'}
+function summary(el,record){
+ const dl=document.createElement('dl');
+ for(const [field,name] of [['item','Title'],['option','Pickup desk'],['text','Reader name']]){
+  const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+  dt.textContent=name;dd.textContent=record[field];row.append(dt,dd);dl.append(row);
+ }
+ el.replaceChildren(dl);
+}
+if(stage==='home'){
+ root.innerHTML=`<section class="panel hero">
+ <div><span class="mini">The lending collection</span><h1>Find a book</h1>
+ <p>Search by title or keyword, then choose your pickup desk.</p>
+ <form><label for="query">Search books</label><div class="row">
+ <input id="query" aria-label="Search books" type="search" autocomplete="off" placeholder="Title or keyword" required>
+ <button id="search" disabled>Search</button></div></form></div>
+ <svg viewBox="0 0 360 310" aria-hidden="true">
+ <circle cx="202" cy="149" r="135" fill="#ede8d8"/>
+ <ellipse cx="197" cy="272" rx="151" ry="12" fill="#d1cebd"/>
+ <path d="M100 118Q58 63 115 29Q133 69 100 118M100 118Q59 106 53 70Q87 76 100 118" fill="#6f8965"/>
+ <g transform="translate(67 202)"><rect width="257" height="60" rx="10" fill="#28574b"/>
+ <path d="M251 9H27Q9 9 9 30T27 51H251Z" fill="#fbefcf"/><path d="M19 31H242M26 41H250" stroke="#c7b998"/></g>
+ <g transform="translate(100 148)"><rect width="204" height="54" rx="7" fill="#cc794e"/>
+ <path d="M8 0V54M22 0V54M182 0V54M196 0V54" stroke="#fae8c0" stroke-width="3"/>
+ <path d="M82 27h40M102 16v22" stroke="#fee6a2" stroke-width="3"/></g>
+ <g transform="translate(61 109) rotate(-12)"><rect width="234" height="46" rx="8" fill="#cb9e44"/>
+ <path d="M7 7H215Q227 7 227 23T215 39H7Z" fill="#f9efcf"/>
+ <path d="M18 17H219M20 29H212" stroke="#c7b998"/>
+ <path d="M118 24v45l13-11 13 11V24" fill="#27584a"/></g></svg></section>
+ <div class="notes"><div class="note"><b>1</b><div><h3>Explore</h3><small>Find your next read</small></div></div>
+ <div class="note"><b>2</b><div><h3>Reserve</h3><small>Select a collection point</small></div></div>
+ <div class="note"><b>3</b><div><h3>Collect</h3><small>Bring your library card</small></div></div></div>`;
+ $('query').oninput=()=>{$('search').disabled=!$('query').value.trim()};
+ document.querySelector('form').onsubmit=e=>{
+  e.preventDefault();const s=$('query').value.trim();
+  if(s){store.setItem('library.query',s);go('results')}
+ };
+}else if(stage==='results'){
+ const query=store.getItem('library.query')||'';
+ const words=query.toLowerCase().match(/[a-z0-9]+/g)||[];
+ const matches=books.filter(book=>words.length&&words.every(w=>book[0].toLowerCase().includes(w)));
+ root.innerHTML='<h1>Search results</h1><p id="tip"></p><div class="list" id="books"></div>';
+ $('tip').textContent=matches.length?'Select a title matching “'+query+'” to request a copy.':'No books found. Go back and try another keyword.';
+ for(const book of matches){
+  const card=document.createElement('div');card.className='book';
+  card.innerHTML=bookCover(book)+'<div><h3>'+book[1]+'</h3><small>'+book[2]+'</small></div><button>'+book[0]+'</button>';
+  card.querySelector('button').onclick=()=>{store.setItem('library.title',book[0]);go('request')};
+  $('books').append(card);
+ }
+ if(!matches.length){const back=document.createElement('button');back.textContent='Back';back.onclick=()=>go('home');$('books').append(back)}
+}else if(stage==='request'){
+ const book=books.find(b=>b[0]===store.getItem('library.title'));
+ root.innerHTML=`<h1>Reserve a copy</h1><p>Choose your pickup desk and enter the reader name to review your request.</p>
+ <div class="request"><section class="jacket">${bookCover(book)}<h2>${book[0]}</h2><small>${book[1]}</small></section>
+ <section class="panel"><div class="field"><label for="desk">Pickup desk</label>
+ <select id="desk" aria-label="Pickup desk" required><option value="" disabled selected>Choose a desk</option>
+ <option>North</option><option>South</option><option>West</option></select></div>
+ <label for="reader">Reader name</label><input type="text" id="reader" aria-label="Reader name" autocomplete="off" required>
+ <div class="tools"><button id="review" disabled>Review</button></div></section></div>
+ <dialog id="dialog" aria-labelledby="heading"><h2 id="heading">Review request</h2>
+ <p>Check the title, pickup desk and reader name before confirming.</p>
+ <div id="fields"></div><div class="tools"><button class="secondary" id="edit">Edit</button><button id="confirm">Confirm</button></div></dialog>`;
+ const update=()=>{$('review').disabled=!($('desk').value&&$('reader').value.trim())};
+ $('desk').onchange=update;$('reader').oninput=update;
+ let pending;
+ $('review').onclick=()=>{
+  pending={item:book[0],option:$('desk').value,text:$('reader').value.trim()};
+  summary($('fields'),pending);$('dialog').showModal();
+ };
+ $('edit').onclick=()=>$('dialog').close();
+ $('confirm').onclick=()=>{store.setItem('result',JSON.stringify(pending));go('done')};
+}else if(stage==='done'){
+ root.innerHTML='<h1>Saved</h1><p>Your book request is ready for collection.</p><section class="panel" id="fields"></section>';
+ summary($('fields'),JSON.parse(store.getItem('result')));
+}
+</script>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "u01",
+    "pair": "q3",
+    "width": 1400,
+    "domain": "events",
+    "goal": "Sign up \"Nell Foster\" for the Afternoon session of Life sketch. Pick the session before you type the attendee name. Confirm the registration now.",
+    "style": "select-first",
+    "commit": true,
+    "expected": {"item": "Life sketch", "option": "Afternoon", "text": "Nell Foster"}
+  },
+  {
+    "id": "u02",
+    "pair": "q1",
+    "width": 980,
+    "domain": "library",
+    "goal": "I'd like Quiet Forest held for \"Emil Voss\" at the South desk. Set the pickup desk after entering the reader name. Please submit the request now.",
+    "style": "type-first",
+    "commit": true,
+    "expected": {"item": "Quiet Forest", "option": "South", "text": "Emil Voss"}
+  },
+  {
+    "id": "u03",
+    "pair": "q2",
+    "width": 980,
+    "domain": "lab",
+    "goal": "Prepare a 60 min reservation for the Flow sensor under project \"RH-872\". Start with the project code and then select the duration. Show me the final review only. Do not confirm.",
+    "style": "type-first",
+    "commit": false,
+    "expected": {"item": "Flow sensor", "option": "60 min", "text": "RH-872"}
+  },
+  {
+    "id": "u04",
+    "pair": "q1",
+    "width": 980,
+    "domain": "library",
+    "goal": "I'd like Quiet Forest held for \"Emil Voss\" at the South desk. Enter the reader name after setting the pickup desk. Please submit the request now.",
+    "style": "select-first",
+    "commit": true,
+    "expected": {"item": "Quiet Forest", "option": "South", "text": "Emil Voss"}
+  },
+  {
+    "id": "u05",
+    "pair": "q3",
+    "width": 1400,
+    "domain": "events",
+    "goal": "Sign up \"Nell Foster\" for the Afternoon session of Life sketch. Type the attendee name before you pick the session. Confirm the registration now.",
+    "style": "type-first",
+    "commit": true,
+    "expected": {"item": "Life sketch", "option": "Afternoon", "text": "Nell Foster"}
+  },
+  {
+    "id": "u06",
+    "pair": "q2",
+    "width": 980,
+    "domain": "lab",
+    "goal": "Prepare a 60 min reservation for the Flow sensor under project \"RH-872\". Start with the duration and then enter the project code. Show me the final review only. Do not confirm.",
+    "style": "select-first",
+    "commit": false,
+    "expected": {"item": "Flow sensor", "option": "60 min", "text": "RH-872"}
+  }
+]

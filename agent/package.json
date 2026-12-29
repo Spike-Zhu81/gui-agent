@@ -1,0 +1,14 @@
+{
+  "name": "gui-agent-local",
+  "private": true,
+  "description": "Offline browser task runner for the local Qwen GUI agent",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "1.62.1"
+  },
+  "scripts": {
+    "test": "node --test test_planner.cjs"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "planner": "qwen3.5:4b-q4_K_M",
+  "ollama_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "adapter": "6fa6235b06456a90b61ab8115120b52a569c4172b0164194716e9f7f077b8f7d",
+  "widths": [
+    980,
+    1400
+  ],
+  "height": 824
+}

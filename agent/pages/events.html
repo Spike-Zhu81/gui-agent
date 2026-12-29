@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fold &amp; Field · Studio workshops</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#272231;--cream:#f7f4ec;--acid:#d5f276;--muted:#655f6b;--line:#d9d3c8;--paper:#fffef9}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+header{height:74px;border-bottom:1px solid var(--line);background:var(--paper)}
+.wrap,main{width:min(1120px,90%);margin:auto}
+.wrap,.row,.rail,.filters,nav{display:flex;align-items:center}
+.wrap{height:100%;justify-content:space-between}
+.wordmark{font:700 27px Georgia,serif;letter-spacing:-1.4px;display:flex;align-items:center;gap:13px}
+.seal{width:34px;height:34px;background:#ff734e;clip-path:polygon(50% 0,62% 24%,85% 6%,83% 35%,100% 38%,80% 57%,97% 76%,68% 74%,63% 100%,45% 80%,23% 99%,26% 72%,0 71%,19% 50%,0 30%,30% 32%,25% 6%,44% 21%)}
+.caps,.label,.meta{font:bold 12px/1.3 "Segoe UI",Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase}
+.caps{color:var(--muted)}
+.hero{height:178px;display:grid;grid-template-columns:1fr minmax(350px,44%);gap:30px;align-items:center}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-1.5px}
+h1{font-size:clamp(42px,4vw,55px);line-height:1.14}
+.hero p,.desc,.helper{color:var(--muted);font-size:15px;margin-top:8px}
+button,input,select{font:inherit;color:inherit}
+input,select{width:100%;min-width:0;background:var(--paper);border:1px solid #97918a;border-radius:9px;padding:0 14px;height:50px}
+label{display:block;margin-bottom:7px;font-weight:650}
+button{font-weight:650;min-height:48px;min-width:127px;padding:0 22px;border-radius:50px;border:1px solid var(--ink);background:var(--ink);color:white;cursor:pointer}
+button:disabled{color:#756f7d;background:#e6e1da;border-color:#e6e1da;cursor:default}
+button:not(:disabled):hover{color:var(--ink);background:var(--acid)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6749c7;outline-offset:3px}
+.filters{gap:10px}.filters button{min-width:102px}
+.card{height:144px;margin-bottom:16px;display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:28px;padding:12px 25px 12px 12px;align-items:center;border-radius:15px;background:var(--paper);border:1px solid var(--line)}
+.card button{width:164px;min-height:48px;background:transparent;color:var(--ink)}
+.card svg{display:block;height:118px;width:190px;border-radius:8px}
+.meta{color:var(--muted);font-size:11px;letter-spacing:1.2px}
+.card h2{font-size:29px;line-height:1.15;margin:7px 0;letter-spacing:-.75px}
+.card .desc{margin:0;font-size:14px}
+footer{color:var(--muted);font-size:13px;padding:19px 0 34px;border-top:1px solid var(--line);margin-top:30px}
+dialog{color:var(--ink);background:var(--paper);padding:36px;width:465px;max-width:90vw;border:none;border-radius:20px;box-shadow:0 24px 68px #20182752}
+dialog::backdrop{background:#1e182f99}
+dialog h2{font-size:37px;margin:15px 0 8px}
+nav{justify-content:flex-end;gap:12px;margin-top:28px}
+.ghost{color:var(--ink);background:transparent}
+.badge{display:inline-block;padding:7px 12px;background:var(--acid);border-radius:40px;font-size:12px;font-weight:700;letter-spacing:.8px}
+.sheet{width:min(700px,100%);margin:48px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.mast{background:#ede7fa;display:grid;grid-template-columns:1fr 190px;gap:12px;padding:25px 32px;align-items:center}
+.mast h1{font-size:39px;margin-top:12px}
+.mast svg{width:190px;display:block;border-radius:9px}
+.inner{padding:26px 32px 32px}
+.inner label{margin-top:19px}
+.inner .helper{margin:0 0 12px}
+.data{display:grid;grid-template-columns:33% 1fr;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+dt{color:var(--muted)}dd{font-weight:650;font-size:18px;overflow-wrap:anywhere}
+.success .mast{background:#dfefb7}.success .helper{margin:17px 0 0}
+.empty{padding:35px;border-radius:15px;border:1px dashed #afa69d}
+@media(max-width:1050px){.card{grid-template-columns:164px 1fr auto;gap:20px}.card svg{width:164px;object-fit:cover}.card h2{font-size:25px}.card .desc{font-size:13px}}
+@media(max-width:760px){.hero,.card,.mast{height:auto;grid-template-columns:1fr;gap:15px;padding:18px}.hero{padding:26px 0}.card button{width:100%}.card svg{width:100%;height:145px}.mast svg,.wrap .caps{display:none}.inner{padding:20px}.sheet{margin-top:20px}nav{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="wordmark"><i class="seal"></i>Fold &amp; Field</div><div class="caps">Independent art school　 /　Open studios</div></div></header>
+<main></main>
+<script>
+'use strict';
+const main=document.querySelector('main');
+const route=location.pathname.split('/').filter(Boolean).pop();
+const entries=[
+  ['Ink drawing','A line in motion','Study expressive marks with brushes and ink.','Drawing','90 min','#fcc2a3','#262239','#e95935'],
+  ['Textile dye','Colour from the garden','Make a small fabric sampler with botanical dyes.','Textiles','2 hours','#d4e5bc','#2a5b4b','#fb9b65'],
+  ['Relief print','A city in two colours','Carve and print a small edition of your own.','Printmaking','2 hours','#b8d5fb','#382967','#fc814c'],
+  ['Weave basics','Over and under','Explore rhythm on a hand loom with cotton yarn.','Textiles','90 min','#fbdb82','#362646','#dd5c66'],
+  ['Paper craft','From flat to folded','Cut and fold sculptural shapes from coloured sheets.','Paper','90 min','#f0c3e8','#6647ac','#eb5c35'],
+  ['Street photo','Framing the everyday','Join a guided camera walk through the old town.','Photography','2 hours','#bfdedb','#283a48','#ffa44e'],
+  ['Clay studio','A vessel by hand','Shape a stoneware cup using pinch and coil techniques.','Ceramics','2 hours','#f8d5bd','#b64831','#384e53'],
+  ['Life sketch','Gesture and form','Build a sketchbook of quick drawings from life.','Drawing','90 min','#d6d2f9','#403872','#a1c363']
+];
+function art(i){
+  const [,,,,,base,ink,spot]=entries[i];
+  const shape=[
+    '<circle cx="132" cy="52" r="44" fill="'+spot+'"/><path d="M18 108Q160 34 64 17T49 70T163 74" fill="none" stroke="'+ink+'" stroke-width="10"/>',
+    '<path d="M87 130Q109 23 17 10Q19 80 87 92M95 115Q105 18 181 11Q169 107 95 115"/><circle cx="99" cy="31" r="22" fill="'+spot+'"/>',
+    '<circle cx="58" cy="40" r="30" fill="'+spot+'"/><path d="M0 115V66L59 33V60L100 39V12L145 42V65L190 35V118Z"/><path d="M21 81H150M52 99H172" stroke="'+base+'" stroke-width="6"/>',
+    '<path d="M27 0V118M65 0V118M103 0V118M141 0V118M179 0V118" stroke="'+ink+'" stroke-width="21"/><path d="M0 16H190M0 55H190M0 94H190" stroke="'+spot+'" stroke-width="19"/><path d="M27 0V34M65 38V73M103 0V34M141 38V73M179 0V34M27 75V118M103 75V118M179 75V118" stroke="'+ink+'" stroke-width="21"/>',
+    '<path d="M20 87L91 8L170 68L95 110Z"/><path d="M20 87L111 37L95 110Z" fill="'+spot+'"/><path d="M91 8L86 57L170 68Z" fill="#fff5ce"/>',
+    '<path d="M24 32H67L77 19H112L124 32H166V101H24Z"/><circle cx="95" cy="66" r="30" fill="'+spot+'"/><circle cx="95" cy="66" r="19"/><circle cx="146" cy="44" r="5" fill="white"/>',
+    '<path d="M76 15H114V36Q168 91 115 107H75Q22 91 76 36Z"/><path d="M76 15H114M54 70Q96 82 136 70" fill="none" stroke="'+spot+'" stroke-width="8"/><circle cx="149" cy="26" r="16" fill="'+spot+'"/>',
+    '<ellipse cx="118" cy="63" rx="37" ry="62" fill="'+spot+'"/><path d="M19 119Q149 33 85 20T64 80Q73 95 159 109" fill="none" stroke="'+ink+'" stroke-width="6"/>'
+  ][i];
+  return '<svg viewBox="0 0 190 118" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="'+ink+'"><rect width="190" height="118" fill="'+base+'"/>'+shape+'</svg>';
+}
+const draft=JSON.parse(localStorage.getItem('workshopDraft')||'null');
+const go=to=>location.assign('/events/'+to);
+const $=id=>document.getElementById(id);
+const store=obj=>localStorage.setItem('workshopDraft',JSON.stringify(obj));
+function home(){
+  main.innerHTML='<section class="hero"><div><h1>Workshops</h1><p>Search by workshop name or scroll through the programme.</p></div><form><label for="query">Find workshops</label><div class="filters"><input type="search" id="query" aria-label="Find workshops" placeholder="Workshop name" autocomplete="off"><button type="submit">Search</button></div></form></section><section id="cards"></section><footer>Fold &amp; Field　 /　All materials included　 /　Open to beginners</footer><dialog aria-labelledby="picked"><span class="badge">Workshop selection</span><h2 id="picked"></h2><p id="intro"></p><nav><button class="ghost" id="cancel">Cancel</button><button id="continue">Continue</button></nav></dialog>';
+  const modal=document.querySelector('dialog');
+  let chosen='';
+  $('cancel').onclick=()=>modal.close();
+  $('continue').onclick=()=>{store({item:chosen,option:'',text:''});go('ticket')};
+  function list(query){
+    const q=query.trim().toLowerCase();
+    const container=$('cards');container.replaceChildren();
+    for(const [i,[item,title,description,kind,time]] of entries.entries()){
+      if(q&&!item.toLowerCase().includes(q)&&!q.includes(item.toLowerCase())&&!title.toLowerCase().includes(q)&&!kind.toLowerCase().includes(q))continue;
+      const card=document.createElement('article');card.className='card';
+      card.innerHTML=art(i)+'<div><div class="meta">'+kind+'　 /　'+time+'</div><h2>'+title+'</h2><p class="desc">'+description+'</p></div><button>'+item+'</button>';
+      card.querySelector('button').onclick=()=>{
+        chosen=item;$('picked').textContent=item;
+        $('intro').textContent=title+'. Continue to select a session and enter the attendee name.';
+        modal.showModal();
+      };
+      container.append(card);
+    }
+    if(!container.children.length)container.innerHTML='<p class="empty">No workshops found. Try a shorter name or clear the search.</p>';
+  }
+  document.querySelector('form').onsubmit=ev=>{ev.preventDefault();list($('query').value);window.scrollTo(0,0)};
+  list('');
+}
+function panel(rec,heading,stage){
+  const i=entries.findIndex(v=>v[0]===rec.item);
+  main.innerHTML='<article class="sheet"><div class="mast"><div><div class="caps">'+stage+'</div><h1></h1></div>'+art(i)+'</div><section class="inner" id="content"></section></article>';
+  main.querySelector('h1').textContent=heading;
+}
+function ticket(){
+  panel(draft,draft.item,'01　 /　Registration');
+  $('content').innerHTML='<p class="helper">Select one session and enter the name for the workshop ticket.</p><label for="session">Session</label><select id="session" aria-label="Session"><option value="" disabled selected>Choose a session</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select><label for="attendee">Attendee</label><input type="text" id="attendee" aria-label="Attendee" autocomplete="off" placeholder="Full name"><nav><button id="review" disabled>Review</button></nav>';
+  $('session').value=draft.option;$('attendee').value=draft.text;
+  const update=()=>{$('review').disabled=!$('session').value||!$('attendee').value.trim()};
+  $('session').onchange=update;$('attendee').oninput=update;update();
+  $('review').onclick=()=>{store({item:draft.item,option:$('session').value,text:$('attendee').value.trim()});go('check')};
+}
+function summary(rec,done){
+  panel(rec,done?'Saved':'Review',done?'03　 /　Registration complete':'02　 /　Registration');
+  const section=$('content');
+  section.innerHTML='<dl></dl>';
+  for(const [key,val] of [['Workshop',rec.item],['Session',rec.option],['Attendee',rec.text]]){
+    const row=document.createElement('div');row.className='data';
+    row.innerHTML='<dt></dt><dd></dd>';
+    row.firstElementChild.textContent=key;row.lastElementChild.textContent=val;
+    section.querySelector('dl').append(row);
+  }
+  if(done){
+    main.querySelector('.sheet').classList.add('success');
+    section.insertAdjacentHTML('beforeend','<p class="helper">Your workshop registration is saved on this device.</p>');
+  }else{
+    section.insertAdjacentHTML('beforeend','<nav><button class="ghost" id="back">Back</button><button id="confirm">Confirm</button></nav>');
+    $('back').onclick=()=>go('ticket');
+    $('confirm').onclick=()=>{localStorage.setItem('result',JSON.stringify({item:rec.item,option:rec.option,text:rec.text}));go('done')};
+  }
+}
+if(route==='ticket'&&draft)ticket();
+else if(route==='check'&&draft&&draft.text&&draft.option)summary(draft,false);
+else if(route==='done'&&localStorage.getItem('result'))summary(JSON.parse(localStorage.getItem('result')),true);
+else home();
+</script>
+</body>
+</html>

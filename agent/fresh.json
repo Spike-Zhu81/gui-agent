@@ -1,0 +1,170 @@
+[
+  {
+    "id": "z01",
+    "domain": "library",
+    "style": "type-first",
+    "goal": "Reserve Ocean Atlas at the West pickup desk for \"Mara Pike\". On the request form, type the reader name first and choose the pickup desk second. Confirm this loan in the simulator now.",
+    "expected": {
+      "item": "Ocean Atlas",
+      "option": "West",
+      "text": "Mara Pike"
+    },
+    "commit": true,
+    "width": 1400,
+    "pair": "p1"
+  },
+  {
+    "id": "z02",
+    "domain": "lab",
+    "style": "select-first",
+    "goal": "Prepare a 90 min Thermal camera booking for project \"JV-305\". Select the duration before you enter the project code. Leave the completed request on the final review screen. Do not confirm the booking.",
+    "expected": {
+      "item": "Thermal camera",
+      "option": "90 min",
+      "text": "JV-305"
+    },
+    "commit": false,
+    "width": 980,
+    "pair": "p2"
+  },
+  {
+    "id": "z03",
+    "domain": "events",
+    "style": "type-first",
+    "goal": "I want to preview a Morning registration for \"Lena Moore\" in Clay studio. For the two registration fields, start with the attendee name and leave the session choice for last. Stop at the final review page without confirming anything.",
+    "expected": {
+      "item": "Clay studio",
+      "option": "Morning",
+      "text": "Lena Moore"
+    },
+    "commit": false,
+    "width": 1400,
+    "pair": "p3"
+  },
+  {
+    "id": "z04",
+    "domain": "library",
+    "style": "select-first",
+    "goal": "The reader \"Oscar Dean\" wants to borrow City Light with pickup at South. Make the pickup desk selection, then fill in the reader name. Show me the final review of the filled loan request only. Do not submit or confirm it.",
+    "expected": {
+      "item": "City Light",
+      "option": "South",
+      "text": "Oscar Dean"
+    },
+    "commit": false,
+    "width": 980,
+    "pair": "p4"
+  },
+  {
+    "id": "z05",
+    "domain": "events",
+    "style": "select-first",
+    "goal": "Please register \"Ada Burns\" for the Evening session of Street photo. On the form, the session must be picked before you enter the attendee name. Go ahead and confirm the local registration now.",
+    "expected": {
+      "item": "Street photo",
+      "option": "Evening",
+      "text": "Ada Burns"
+    },
+    "commit": true,
+    "width": 980,
+    "pair": "p5"
+  },
+  {
+    "id": "z06",
+    "domain": "lab",
+    "style": "type-first",
+    "goal": "The project is \"NL-682\" and I need the Flow sensor for 30 min. For the booking details, first enter the project code, then set the duration. Please confirm the simulated reservation now.",
+    "expected": {
+      "item": "Flow sensor",
+      "option": "30 min",
+      "text": "NL-682"
+    },
+    "commit": true,
+    "width": 1400,
+    "pair": "p6"
+  },
+  {
+    "id": "z07",
+    "domain": "events",
+    "style": "select-first",
+    "goal": "I want to preview a Morning registration for \"Lena Moore\" in Clay studio. For the two registration fields, start with the session choice and leave the attendee name for last. Stop at the final review page without confirming anything.",
+    "expected": {
+      "item": "Clay studio",
+      "option": "Morning",
+      "text": "Lena Moore"
+    },
+    "commit": false,
+    "width": 1400,
+    "pair": "p3"
+  },
+  {
+    "id": "z08",
+    "domain": "library",
+    "style": "select-first",
+    "goal": "Reserve Ocean Atlas at the West pickup desk for \"Mara Pike\". On the request form, choose the pickup desk first and type the reader name second. Confirm this loan in the simulator now.",
+    "expected": {
+      "item": "Ocean Atlas",
+      "option": "West",
+      "text": "Mara Pike"
+    },
+    "commit": true,
+    "width": 1400,
+    "pair": "p1"
+  },
+  {
+    "id": "z09",
+    "domain": "lab",
+    "style": "select-first",
+    "goal": "The project is \"NL-682\" and I need the Flow sensor for 30 min. For the booking details, first set the duration, then enter the project code. Please confirm the simulated reservation now.",
+    "expected": {
+      "item": "Flow sensor",
+      "option": "30 min",
+      "text": "NL-682"
+    },
+    "commit": true,
+    "width": 1400,
+    "pair": "p6"
+  },
+  {
+    "id": "z10",
+    "domain": "library",
+    "style": "type-first",
+    "goal": "The reader \"Oscar Dean\" wants to borrow City Light with pickup at South. Fill in the reader name, then make the pickup desk selection. Show me the final review of the filled loan request only. Do not submit or confirm it.",
+    "expected": {
+      "item": "City Light",
+      "option": "South",
+      "text": "Oscar Dean"
+    },
+    "commit": false,
+    "width": 980,
+    "pair": "p4"
+  },
+  {
+    "id": "z11",
+    "domain": "events",
+    "style": "type-first",
+    "goal": "Please register \"Ada Burns\" for the Evening session of Street photo. On the form, the attendee name must be entered before you pick the session. Go ahead and confirm the local registration now.",
+    "expected": {
+      "item": "Street photo",
+      "option": "Evening",
+      "text": "Ada Burns"
+    },
+    "commit": true,
+    "width": 980,
+    "pair": "p5"
+  },
+  {
+    "id": "z12",
+    "domain": "lab",
+    "style": "type-first",
+    "goal": "Prepare a 90 min Thermal camera booking for project \"JV-305\". Enter the project code before you select the duration. Leave the completed request on the final review screen. Do not confirm the booking.",
+    "expected": {
+      "item": "Thermal camera",
+      "option": "90 min",
+      "text": "JV-305"
+    },
+    "commit": false,
+    "width": 980,
+    "pair": "p2"
+  }
+]

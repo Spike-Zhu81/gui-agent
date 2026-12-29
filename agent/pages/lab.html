@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench · Equipment reservations</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#162942;font:16px/1.45 "Segoe UI",sans-serif}
+header{height:78px;background:#10263f;color:#fff}
+.wrap,main{width:min(1060px,91%);margin:auto}
+.wrap,.row,nav,.state,.word,.actions{display:flex;align-items:center;gap:14px}
+.wrap,nav,.row{justify-content:space-between}
+.wrap{height:100%}.word{font-size:28px;letter-spacing:-1px;font-weight:700}
+.word i{width:33px;height:31px;display:block;background:repeating-linear-gradient(90deg,#81e4d3 0 7px,transparent 7px 12px);transform:skewX(-16deg)}
+.state{font-size:14px;gap:9px;color:#a7ecdb}
+.state:before,.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:#3acfa7}
+main{margin-top:28px}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:650}
+h1{font-size:38px;letter-spacing:-1px}h2{font-size:26px}h3{font-size:19px}
+p{margin:10px 0 24px;color:#475e78}
+nav{color:#586a84;font-size:14px;margin-bottom:30px;background:#fff;padding:13px 22px;border-radius:11px;border:1px solid #d6dfe9}
+nav b{font-size:14px;color:#2449bb}
+nav i{display:block;height:1px;flex:1;background:#d7e0eb}
+.panel,article{background:white;border:1px solid #d5deea;border-radius:14px}
+.panel{padding:30px 34px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px}
+aside{padding:32px 26px;color:white;background:#183660;border-radius:14px}
+aside p{color:#ceddf3;line-height:1.55}
+aside svg{display:block;width:100%;height:145px;background:#112848;border-radius:10px;margin-bottom:23px}
+button,input,select{font:600 16px "Segoe UI",sans-serif;height:52px;border-radius:8px;padding:0 18px}
+select,input{border:1px solid #aabacd;background:white;color:#172d49;font-weight:400;width:100%}
+label{display:block;font-weight:600;margin-bottom:9px}
+.field+.field{margin-top:24px}
+button{color:white;border:1px solid #2358ce;background:#2358ce;cursor:pointer;white-space:nowrap}
+.secondary{background:white;color:#214494;border-color:#8fa6c8}
+button:disabled{opacity:.47;cursor:default}
+button:hover:enabled{background:#173784;border-color:#173784;color:white}
+:focus-visible{outline:3px solid #118f79;outline-offset:3px}
+.actions{justify-content:flex-end;margin-top:26px;padding-top:22px;border-top:1px solid #e0e6ee}
+dialog{width:490px;border:0;padding:34px;border-radius:18px;color:#142b46;box-shadow:0 22px 55px #14253c5e}
+dialog::backdrop{background:#081627cf}
+dialog p{margin:15px 0;line-height:1.55}
+.flag,.key{font:650 12px/1.5 "Segoe UI",sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.flag{color:#2657b7;display:block;margin-bottom:12px}
+.key{color:#526886}
+.lead{height:150px}
+.lead p{margin:8px 0 14px}
+.lead .row{font-size:14px;color:#455873}
+.slot{height:150px;padding-bottom:15px}
+.slot.featured{height:210px}
+article{height:100%;padding:16px 24px;display:grid;align-items:center;grid-template-columns:128px 1fr 209px;gap:25px}
+article svg{display:block;height:100%;width:128px;max-height:130px;background:#edf2fb;border-radius:10px}
+article button{font-size:17px}
+article h3{margin:5px 0}
+article small{font-size:14px;color:#5c6e84}
+.badge{display:flex;width:max-content;align-items:center;gap:7px;font:600 12px "Segoe UI",sans-serif;color:#126451;background:#e4f8f3;padding:6px 10px;border-radius:16px;margin-top:12px}
+.end{padding:28px 32px;background:#dbe6f5;border-radius:14px;margin:6px 0 84px;color:#243f68}
+.end p{margin-bottom:0}
+dl{margin:0}dl div{display:flex;justify-content:space-between;align-items:center;padding:21px 0;border-bottom:1px solid #dce3ec;gap:15px}
+dl div:last-child{border-bottom:none}
+dt{color:#475e78}dd{margin:0;font-weight:650;font-size:19px;overflow-wrap:anywhere}
+</style>
+<header><div class="wrap"><div class="word"><i></i>Bench</div><span>Shared instruments &nbsp; / &nbsp; Research floor</span><span class="state">Local workspace</span></div></header>
+<main></main>
+<script>
+'use strict';
+const root=document.querySelector('main'),store=localStorage,stage=location.pathname.split('/').pop();
+const $=id=>document.getElementById(id),go=page=>location.assign('/lab/'+page);
+const steps=last=>'<nav><b>01 &nbsp; Session</b><i></i><b>02 &nbsp; Equipment</b><i></i><'+(last?'b':'span')+'>03 &nbsp; Review</'+(last?'b':'span')+'></nav>';
+const equipment=[
+ ['Digital scale','Precision weighing','0.01 g resolution · Level bench required','<rect x="22" y="10" width="76" height="22" rx="10" fill="#91b6de"/><path d="M24 35h72l14 38H10z" fill="#2d5988"/><rect x="36" y="44" width="48" height="20" rx="3" fill="#a5f3e7"/>'],
+ ['Spectrometer','Optical analysis','Visible spectrum · Buffered sample tray','<rect x="14" y="15" width="92" height="57" rx="7" fill="#244976"/><rect x="23" y="23" width="44" height="38" rx="4" fill="#86add7"/><rect x="73" y="26" width="25" height="17" rx="3" fill="#83e3dc"/><circle cx="85" cy="56" r="7" fill="white"/>'],
+ ['Data logger','Signal acquisition','Eight input channels · USB interface','<rect x="22" y="8" width="76" height="66" rx="7" fill="#376699"/><rect x="32" y="17" width="56" height="33" rx="3" fill="#112e51"/><path d="M35 35l10-2 5-12 8 20 9-11 16 6" stroke="#6beace" fill="none" stroke-width="3"/><path d="M36 61h46" stroke="#b9e4ea" stroke-width="6" stroke-dasharray="6 6"/>'],
+ ['Laser meter','Distance measurement','Outdoor range · Protective case included','<rect x="42" y="10" width="36" height="65" rx="6" fill="#28547e"/><rect x="47" y="17" width="26" height="23" rx="2" fill="#85dfd5"/><circle cx="60" cy="52" r="6" fill="#ef9559"/><path d="M60 10V0" stroke="#ce463a" stroke-width="3"/>'],
+ ['Thermal camera','Infrared imaging','Handheld unit · Radiometric images','<path d="M49 46h18v32H49z" fill="#193953"/><rect x="21" y="10" width="78" height="46" rx="8" fill="#316090"/><circle cx="62" cy="33" r="19" fill="#162d4d"/><circle cx="62" cy="33" r="11" fill="#ed9850"/><circle cx="62" cy="33" r="6" fill="#ffdd8e"/>'],
+ ['Flow sensor','Fluid measurement','Closed-loop setup · Calibration included','<rect x="46" y="8" width="29" height="53" rx="3" fill="#30618c"/><rect x="50" y="14" width="21" height="17" fill="#8ddcd7"/><rect x="11" y="42" width="98" height="22" rx="3" fill="#598aba"/><path d="M23 34v38m74-38v38" stroke="#143d69" stroke-width="10"/>']
+];
+function summary(el,data){
+ const dl=document.createElement('dl');
+ for(const [k,label] of [['item','Equipment'],['text','Project code'],['option','Duration']]){
+  const line=document.createElement('div'),term=document.createElement('dt'),value=document.createElement('dd');
+  term.textContent=label;value.textContent=data[k];line.append(term,value);dl.append(line);
+ }
+ el.replaceChildren(dl);
+}
+if(stage==='home'){
+ root.innerHTML=steps(false)+`<h1>Start a session</h1><p>Enter your project code and select a duration before browsing the equipment.</p>
+ <section class="grid"><div class="panel">
+ <div class="field"><label for="project">Project code</label>
+ <input id="project" type="text" aria-label="Project code" autocomplete="off" required></div>
+ <div class="field"><label for="duration">Duration</label>
+ <select id="duration" aria-label="Duration" required><option value="" disabled selected>Select a time slot</option>
+ <option>30 min</option><option>60 min</option><option>90 min</option></select></div>
+ <div class="actions"><button id="browse" disabled>Browse equipment</button></div></div>
+ <aside><svg viewBox="0 0 340 145" aria-hidden="true"><defs><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M0 17V0H17" stroke="#274569" stroke-width="1" fill="none"/></pattern></defs>
+ <rect width="340" height="145" fill="url(#grid)"/><path d="M15 78H61L78 46 89 84 106 15 127 123 145 48 154 82 174 79 199 34 222 120 238 50 247 85 261 56 273 78H325" fill="none" stroke="#6ce4cd" stroke-width="3"/></svg>
+ <h2>Instrument access</h2><p>Six shared devices are available for short sessions. Collect your equipment at the research floor desk.</p></aside></section>
+ <dialog id="guide" aria-labelledby="gtitle"><span class="flag">Before you begin</span><h2 id="gtitle">Equipment guide</h2>
+ <p>Choose your session length and enter the project code. Then select an instrument from the equipment list.</p>
+ <div class="actions"><button id="dismiss">Dismiss</button></div></dialog>`;
+ $('guide').addEventListener('cancel',e=>e.preventDefault());
+ $('guide').showModal();$('dismiss').onclick=()=>$('guide').close();
+ const update=()=>{$('browse').disabled=!($('project').value.trim()&&$('duration').value)};
+ $('project').oninput=update;$('duration').onchange=update;
+ $('browse').onclick=()=>{
+  store.setItem('lab.draft',JSON.stringify({text:$('project').value.trim(),option:$('duration').value}));
+  go('list');
+ };
+}else if(stage==='list'){
+ const draft=JSON.parse(store.getItem('lab.draft'));
+ root.innerHTML='<section class="lead"><h1>Available equipment</h1><p>Scroll through the six instruments and select the device for your session.</p><div class="row"><span id="info"></span><b>6 available</b></div></section>';
+ $('info').textContent=draft.text+'  /  '+draft.option;
+ equipment.forEach(([name,category,description,icon],i)=>{
+  const slot=document.createElement('section');slot.className=i<3?'slot featured':'slot';
+  slot.innerHTML='<article><svg viewBox="0 0 120 85" aria-hidden="true">'+icon+'</svg><div><span class="key">Instrument 0'+(i+1)+'</span><h3>'+category+'</h3><small>'+description+'</small>'+(i<3?'<div class="badge">Ready for pickup</div>':'')+'</div><button>'+name+'</button></article>';
+  slot.querySelector('button').onclick=()=>{store.setItem('lab.item',name);go('check')};
+  root.append(slot);
+ });
+ const note=document.createElement('section');note.className='end';
+ note.innerHTML='<h3>Collection desk</h3><p>Pick up your device on the research floor. Return all accessories with the device at the end of the session.</p>';
+ root.append(note);
+}else if(stage==='check'){
+ const draft=JSON.parse(store.getItem('lab.draft'));
+ const record={item:store.getItem('lab.item'),option:draft.option,text:draft.text};
+ root.innerHTML=steps(true)+'<h1>Review reservation</h1><p>Check all three details before confirming your reservation.</p><section class="panel"><div id="fields"></div><div class="actions"><button id="back" class="secondary">Back</button><button id="confirm">Confirm</button></div></section>';
+ summary($('fields'),record);
+ $('back').onclick=()=>go('list');
+ $('confirm').onclick=()=>{store.setItem('result',JSON.stringify(record));go('done')};
+}else if(stage==='done'){
+ root.innerHTML='<h1>Saved</h1><p>Your reservation is on file. Show these details at the collection desk.</p><section id="fields" class="panel"></section>';
+ summary($('fields'),JSON.parse(store.getItem('result')));
+}
+</script>
+</html>

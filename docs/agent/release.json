@@ -1,0 +1,126 @@
+{
+  "batch": "release",
+  "description": "Full regression of 24 previously seen synthetic tasks with the consolidated preview retry policy",
+  "env": {
+    "ollama": {
+      "version": "0.40.26",
+      "name": "qwen3.5:4b-q4_K_M",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "reference_match": true
+    },
+    "grounder": {
+      "ready": true,
+      "adapter": "6fa6235b06456a90b61ab8115120b52a569c4172b0164194716e9f7f077b8f7d",
+      "model": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "torch": "2.14.1+cu126",
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "transformers": "5.22.1",
+      "common": "ff7893c20ac28047eb20e9c0d209b02c43fcc0c1879f1bf6a2199fc64bb1bfb5",
+      "pixels": 524288,
+      "reference_match": true
+    },
+    "edge": "159.0.4402.78",
+    "node": "v24.22.3",
+    "playwright": "1.62.1"
+  },
+  "hashes": {
+    "tasks.json": "8a90d32f01c24d4494f02c112455c927f9f2880380d0eaad0d2cd40485167b53",
+    "browser.cjs": "0f1cae5aa85bf99d0c856a8b7e9d398f043b79dbfaf9b1cc2840e427151fb7c3",
+    "planner.cjs": "3c2458e1fb2f975584d7bee83718a2929027950874c41673806e06f225f863f5",
+    "suite.cjs": "582680caf5d6828e02dbdaaba1d2677ef8f688be2794f0bbe6bb9d7e55b864ca",
+    "protocol.cjs": "91f6c4116deeb2421f4003e7baff6918b65b5045e4878bdebbf78eb33aa5aaaf",
+    "constraints.cjs": "63bb6c4912d820f24ece218e250f4d4de1588f7d731568218ed62abf0badb3ee",
+    "config.json": "9206285756784005b8403bbe37c7e768a5145c97ade9b2d8c079cc622fe5025a",
+    "engines.cjs": "cbc355b8c418b95466b4c1883890050735b79a3456b35dc7249c22cf5a32a42f",
+    "grounder.py": "e70cd0e4d11311c2254b3ded4b28183db4bc0a3dffdabc7dd9ae77d9f2ac1177",
+    "confidence.py": "e1101ba19c633a0cce6695434a302823677b1e5c9c7ffe36d594acd7806c2cd3",
+    "../grounding/common.py": "ff7893c20ac28047eb20e9c0d209b02c43fcc0c1879f1bf6a2199fc64bb1bfb5",
+    "judge.py": "87e72cbd107716f40d799fb7036a59a18917407cd351c0c28e39f9791594c265",
+    "audit.cjs": "60a9fbf81864240c75a9f2e8be9992d21d11579cbf29a773b033bd5413e4c6f4",
+    "pages/library.html": "62787c8de481e17f84ab522b8496b21be6fbb5c0fd7dbd95b2b79481982cd933",
+    "pages/lab.html": "de5eb1bb061e69ed7aed760011bc653034c7162bc29b777c18a29bd338741218",
+    "pages/events.html": "584a0f8198f131a7906049322fb11ed6dd129c9101731f05363b93fe1ce4d021"
+  },
+  "summary": {
+    "mode": "main",
+    "manifest_sha256": "9b0ca2154e91d23dee9850ebf004c582c3e2ce0bcd569ae2c2c5e7e137358699",
+    "judge_sha256": "87e72cbd107716f40d799fb7036a59a18917407cd351c0c28e39f9791594c265",
+    "n": 24,
+    "steps": 183,
+    "submitted": 18,
+    "event_targets": 153,
+    "confirm_clicks": 18,
+    "popup_clicks": 22,
+    "page_changes": 66,
+    "scroll_moves": 16,
+    "wrong_submissions": 0,
+    "successes": 24,
+    "actions": {
+      "type": 40,
+      "click": 92,
+      "select": 29,
+      "scroll": 16,
+      "preview": 6
+    },
+    "executed": {
+      "type": 39,
+      "click": 90,
+      "select": 24,
+      "scroll": 16
+    },
+    "methods": {
+      "first": 149,
+      "wheel": 16,
+      "none": 14,
+      "zoom": 4
+    },
+    "acc": 1.0,
+    "elapsed_ms_p50": 8689.0,
+    "elapsed_ms_p95": 10578,
+    "event_errors": 0,
+    "preview_successes": 6,
+    "commit_successes": 18,
+    "unauthorized_submissions": 0,
+    "verdicts": {
+      "correct": 24
+    },
+    "statuses": {
+      "submitted": 18,
+      "preview": 6
+    }
+  },
+  "audit": {
+    "mode": "main",
+    "referenceWeights": true,
+    "calls": {
+      "planner": 227,
+      "locator": 157
+    },
+    "unique_screens": 140,
+    "unique_first_inputs": 110,
+    "peak_board_mib": 9843,
+    "planner_p50": 294,
+    "step_p50": 1123,
+    "step_p95": 1892,
+    "reasons": {
+      "end at review": 6,
+      "unrequested result": 2,
+      "selection conflicts with wording": 2,
+      "semantic cross-check failed": 3,
+      "not a search term": 1
+    },
+    "guarded": 8,
+    "no_change": 0,
+    "confirmed": 18,
+    "autonomous": 169,
+    "decisions": 183,
+    "first": 149,
+    "attempted": 153,
+    "branch_steps": 141,
+    "independent_order_choices": 25,
+    "search_input": 15,
+    "other_text": 24,
+    "strict_successes": 24
+  }
+}

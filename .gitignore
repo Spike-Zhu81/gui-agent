@@ -40,3 +40,9 @@ profiles/
 *.webp
 *.mp4
 !docs/click-example.png
+
+# Local browser runs, dependencies and reports
+node_modules/
+agent/artifacts/
+agent/reports/
+!docs/agent/example.png

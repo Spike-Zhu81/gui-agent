@@ -1,0 +1,80 @@
+[
+  {
+    "domain": "library",
+    "goal": "Reserve Ocean Atlas at North for \"Sue Lake\". Enter the reader name before selecting the pickup desk. Confirm now.",
+    "id": "seq1",
+    "expected": {
+      "item": "Ocean Atlas",
+      "option": "North",
+      "text": "Sue Lake"
+    },
+    "commit": true,
+    "width": 980,
+    "style": "type-first"
+  },
+  {
+    "domain": "library",
+    "goal": "Reserve Ocean Atlas at North for \"Sue Lake\". Select the pickup desk before entering the reader name. Confirm now.",
+    "id": "seq2",
+    "expected": {
+      "item": "Ocean Atlas",
+      "option": "North",
+      "text": "Sue Lake"
+    },
+    "commit": true,
+    "width": 980,
+    "style": "select-first"
+  },
+  {
+    "domain": "lab",
+    "goal": "Reserve Flow sensor for 90 min for project \"CS-240\". Enter the project code before selecting the duration. Confirm now.",
+    "id": "seq3",
+    "expected": {
+      "item": "Flow sensor",
+      "option": "90 min",
+      "text": "CS-240"
+    },
+    "commit": true,
+    "width": 980,
+    "style": "type-first"
+  },
+  {
+    "domain": "lab",
+    "goal": "Reserve Flow sensor for 90 min for project \"CS-240\". Select the duration before entering the project code. Confirm now.",
+    "id": "seq4",
+    "expected": {
+      "item": "Flow sensor",
+      "option": "90 min",
+      "text": "CS-240"
+    },
+    "commit": true,
+    "width": 980,
+    "style": "select-first"
+  },
+  {
+    "domain": "events",
+    "goal": "Book Paper craft in the Evening for \"Rin Lane\". Enter the attendee before selecting the session. Confirm now.",
+    "id": "seq5",
+    "expected": {
+      "item": "Paper craft",
+      "option": "Evening",
+      "text": "Rin Lane"
+    },
+    "commit": true,
+    "width": 980,
+    "style": "type-first"
+  },
+  {
+    "domain": "events",
+    "goal": "Book Paper craft in the Evening for \"Rin Lane\". Select the session before entering the attendee. Confirm now.",
+    "id": "seq6",
+    "expected": {
+      "item": "Paper craft",
+      "option": "Evening",
+      "text": "Rin Lane"
+    },
+    "commit": true,
+    "width": 980,
+    "style": "select-first"
+  }
+]

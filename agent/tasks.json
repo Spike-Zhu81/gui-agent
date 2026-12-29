@@ -1,0 +1,290 @@
+[
+  {
+    "id": "b01",
+    "domain": "library",
+    "style": "semantic",
+    "goal": "Please confirm the simulated loan of Ocean Atlas now for \"Clara Reed\". The reader wants the pickup desk at the northern end of the library.",
+    "commit": true,
+    "expected": {
+      "item": "Ocean Atlas",
+      "option": "North",
+      "text": "Clara Reed"
+    }
+  },
+  {
+    "id": "b02",
+    "domain": "library",
+    "style": "plain",
+    "goal": "For \"Evan Hart\", prepare a loan of City Light with pickup at South. Leave the completed request on the final review page. Do not confirm it.",
+    "commit": false,
+    "expected": {
+      "item": "City Light",
+      "option": "South",
+      "text": "Evan Hart"
+    }
+  },
+  {
+    "id": "b03",
+    "domain": "library",
+    "style": "negation",
+    "goal": "There are three pickup desks. Neither North nor South works for \"June Blake\". Use the remaining desk for Quiet Forest and confirm the local loan now.",
+    "commit": true,
+    "expected": {
+      "item": "Quiet Forest",
+      "option": "West",
+      "text": "June Blake"
+    }
+  },
+  {
+    "id": "b04",
+    "domain": "library",
+    "style": "correction",
+    "goal": "The reader for City Light is \"Theo Park\". I originally said North, but the correct pickup desk is West. Please confirm the revised test request now.",
+    "commit": true,
+    "expected": {
+      "item": "City Light",
+      "option": "West",
+      "text": "Theo Park"
+    }
+  },
+  {
+    "id": "b05",
+    "domain": "library",
+    "style": "negation",
+    "goal": "I need a preview of the Ocean Atlas loan for \"Iris Lane\". Of the three pickup desks, rule out West and North and use the only one left. Stop at the final review page without confirming.",
+    "commit": false,
+    "expected": {
+      "item": "Ocean Atlas",
+      "option": "South",
+      "text": "Iris Lane"
+    }
+  },
+  {
+    "id": "b06",
+    "domain": "library",
+    "style": "plain",
+    "goal": "Use the North pickup desk for Quiet Forest. The reader name is \"Milo Sands\". Confirm this loan on the test site now.",
+    "commit": true,
+    "expected": {
+      "item": "Quiet Forest",
+      "option": "North",
+      "text": "Milo Sands"
+    }
+  },
+  {
+    "id": "b07",
+    "domain": "library",
+    "style": "correction",
+    "goal": "Please confirm this local library request now. It is for \"Sara Bloom\" to borrow Quiet Forest. Change the pickup desk from West to South.",
+    "commit": true,
+    "expected": {
+      "item": "Quiet Forest",
+      "option": "South",
+      "text": "Sara Bloom"
+    }
+  },
+  {
+    "id": "b08",
+    "domain": "library",
+    "style": "semantic",
+    "goal": "The desk on the western side of the library is the pickup point for \"Owen Hale\". Confirm the simulated request to borrow Ocean Atlas now.",
+    "commit": true,
+    "expected": {
+      "item": "Ocean Atlas",
+      "option": "West",
+      "text": "Owen Hale"
+    }
+  },
+  {
+    "id": "l01",
+    "domain": "lab",
+    "style": "correction",
+    "goal": "The Thermal camera reservation for project \"PX-408\" was going to be 90 min. Make it 30 min instead. Show me the filled final review page only. Do not confirm the reservation.",
+    "commit": false,
+    "expected": {
+      "item": "Thermal camera",
+      "option": "30 min",
+      "text": "PX-408"
+    }
+  },
+  {
+    "id": "l02",
+    "domain": "lab",
+    "style": "negation",
+    "goal": "For project \"KM-741\" I need the Laser meter. Exclude both 60 min and 30 min from the three duration options. Use the one left and confirm the local booking now.",
+    "commit": true,
+    "expected": {
+      "item": "Laser meter",
+      "option": "90 min",
+      "text": "KM-741"
+    }
+  },
+  {
+    "id": "l03",
+    "domain": "lab",
+    "style": "semantic",
+    "goal": "Book the Flow sensor for one hour under project code \"DF-529\". Please confirm this reservation in the simulator now.",
+    "commit": true,
+    "expected": {
+      "item": "Flow sensor",
+      "option": "60 min",
+      "text": "DF-529"
+    }
+  },
+  {
+    "id": "l04",
+    "domain": "lab",
+    "style": "plain",
+    "goal": "Please confirm a 60 min reservation now on the demo site for project \"RQ-186\" using the Thermal camera.",
+    "commit": true,
+    "expected": {
+      "item": "Thermal camera",
+      "option": "60 min",
+      "text": "RQ-186"
+    }
+  },
+  {
+    "id": "l05",
+    "domain": "lab",
+    "style": "semantic",
+    "goal": "A half hour with the Laser meter is enough for project \"TV-362\". Leave the completed booking on the final review page for me. Do not confirm it.",
+    "commit": false,
+    "expected": {
+      "item": "Laser meter",
+      "option": "30 min",
+      "text": "TV-362"
+    }
+  },
+  {
+    "id": "l06",
+    "domain": "lab",
+    "style": "correction",
+    "goal": "For \"HC-817\", replace my earlier 60 min choice with 90 min. Keep the Flow sensor as the equipment and confirm the updated test booking now.",
+    "commit": true,
+    "expected": {
+      "item": "Flow sensor",
+      "option": "90 min",
+      "text": "HC-817"
+    }
+  },
+  {
+    "id": "l07",
+    "domain": "lab",
+    "style": "plain",
+    "goal": "Reserve the Flow sensor for project code \"AN-954\" with a duration of 30 min. Confirm the simulated booking now.",
+    "commit": true,
+    "expected": {
+      "item": "Flow sensor",
+      "option": "30 min",
+      "text": "AN-954"
+    }
+  },
+  {
+    "id": "l08",
+    "domain": "lab",
+    "style": "negation",
+    "goal": "Of the three available durations, neither 30 min nor 90 min is suitable. Use the remaining duration for project \"BZ-675\" and confirm the Laser meter booking locally now.",
+    "commit": true,
+    "expected": {
+      "item": "Laser meter",
+      "option": "60 min",
+      "text": "BZ-675"
+    }
+  },
+  {
+    "id": "e01",
+    "domain": "events",
+    "style": "negation",
+    "goal": "Register \"Tessa Dunn\" for Paper craft. Of the three sessions, skip both Evening and Morning and select the only one left. Confirm the simulated registration now.",
+    "commit": true,
+    "expected": {
+      "item": "Paper craft",
+      "option": "Afternoon",
+      "text": "Tessa Dunn"
+    }
+  },
+  {
+    "id": "e02",
+    "domain": "events",
+    "style": "correction",
+    "goal": "I put Afternoon by mistake for Street photo. The final session choice is Morning, and the attendee is \"Finn Price\". Confirm the corrected local registration now.",
+    "commit": true,
+    "expected": {
+      "item": "Street photo",
+      "option": "Morning",
+      "text": "Finn Price"
+    }
+  },
+  {
+    "id": "e03",
+    "domain": "events",
+    "style": "semantic",
+    "goal": "Please confirm a local place in Clay studio now for \"Leah Kim\". She wants the last session of the day, the one after dinner.",
+    "commit": true,
+    "expected": {
+      "item": "Clay studio",
+      "option": "Evening",
+      "text": "Leah Kim"
+    }
+  },
+  {
+    "id": "e04",
+    "domain": "events",
+    "style": "plain",
+    "goal": "Prepare the Morning session registration for \"Noah Vale\" in Paper craft. Stop at the final review page with all details filled in. Do not confirm.",
+    "commit": false,
+    "expected": {
+      "item": "Paper craft",
+      "option": "Morning",
+      "text": "Noah Vale"
+    }
+  },
+  {
+    "id": "e05",
+    "domain": "events",
+    "style": "plain",
+    "goal": "Street photo is the workshop for \"Alma Scott\". Select the Afternoon session and confirm the registration in the simulator now.",
+    "commit": true,
+    "expected": {
+      "item": "Street photo",
+      "option": "Afternoon",
+      "text": "Alma Scott"
+    }
+  },
+  {
+    "id": "e06",
+    "domain": "events",
+    "style": "correction",
+    "goal": "For attendee \"Leon Gray\", the Paper craft session has changed from Morning to Evening. Please confirm the new registration on the test site now.",
+    "commit": true,
+    "expected": {
+      "item": "Paper craft",
+      "option": "Evening",
+      "text": "Leon Gray"
+    }
+  },
+  {
+    "id": "e07",
+    "domain": "events",
+    "style": "semantic",
+    "goal": "The session in the hours between lunch and dinner suits \"Sonia Wells\". Please confirm her Clay studio registration in the simulator now.",
+    "commit": true,
+    "expected": {
+      "item": "Clay studio",
+      "option": "Afternoon",
+      "text": "Sonia Wells"
+    }
+  },
+  {
+    "id": "e08",
+    "domain": "events",
+    "style": "negation",
+    "goal": "For Street photo, two of the three sessions are ruled out for \"Hugo Chen\". Exclude Morning and Afternoon. Use the remaining session and leave the completed registration on the final review page without confirming.",
+    "commit": false,
+    "expected": {
+      "item": "Street photo",
+      "option": "Evening",
+      "text": "Hugo Chen"
+    }
+  }
+]

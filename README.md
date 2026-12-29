@@ -1,14 +1,43 @@
-# GUI Agent · 从截图定位到浏览器点击
+# GUI Agent · 多模态网页规划、定位与执行
 
-**Qwen3.5-0.8B · PyTorch · LoRA · Selenium**
+**Qwen3.5-4B · Qwen3.5-0.8B LoRA · Playwright · PyTorch · Ollama**
 
-给模型一张截图和一句自然语言指令，让它预测目标控件的位置。执行器将预测坐标换算成浏览器点击位置，再检查页面状态是否按预期改变。
+给出一句任务指令，4B 规划器根据可见控件和执行历史选择下一步，0.8B 视觉模型在截图上定位。浏览器检查落点、焦点和实际事件，再把新页面状态交回规划器。支持搜索、输入、下拉选择、滚动、弹窗与跨页操作。
 
-在按应用家族划分的 ShowUI-desktop 测试集上，微调将框内命中率从 **17.09% 提升到 38.59%**。在两种本地合成页面上，模型完成了 **32/32** 项单次点击任务。
+[快速运行](agent/README.md) · [浏览器实验](docs/agent/README.md) · [五个案例回放](docs/agent/replay.html) · [置信度与局部放大](agent/zoom/README.md) · [微调与单步评测](docs/results/README.md)
 
-[实验报告](docs/results/README.md) · [完整对比表](docs/results/comparison.csv) · [训练与评测指南](grounding/README.md) · [模型选择记录](docs/results/manifest.json)
+## 一次被拦下的错误选择
 
-## 一次实际点击
+用户要求报名午餐和晚餐之间的陶艺课。初版把时间选成了上午，并提交了错误记录。增加选项复核后，规划器仍然先提议上午。同一个模型在看不到首次答案时给出下午。执行器拦下冲突提议，规划器重新选择下午，最后核对预览和保存结果。
+
+![工作坊报名回放，左侧为当前网页，右侧显示上午的提议被拦截，复核结果为下午](docs/agent/example.png)
+
+下载或克隆仓库后，在浏览器打开 [docs/agent/replay.html](docs/agent/replay.html)。单个 HTML 文件已内嵌五个本地模拟案例，含相反填写顺序、滚动定位与上述失败对照。回放无需安装模型。
+
+## 结果速览
+
+| 实验 | 条件 | 结果 |
+| --- | --- | --- |
+| [多步网页任务](docs/agent/README.md) | 图书借阅、设备预约、工作坊报名，24 条英文指令 | 首测 **22/24**，修订后同题复测 **23/24**，发布代码完整回归 **24/24** |
+| [相反顺序对照](docs/agent/episodes.csv) | 12 对任务，成对固定页面、业务目标与填写内容 | 三批首次执行的字段顺序 **24/24** 正确，其中 **22/24** 同时通过终态验收 |
+| [离线置信度门控](agent/zoom/README.md) | ShowUI-desktop 自划分验证集，10 张截图上 628 条指令 | 首次命中 291 条，对 203 条复核后命中 306 条，**46.34% → 48.73%** |
+| [单步视觉定位](docs/results/README.md) | 自划分测试集，19 张截图上 1,428 条指令 | 基座至 LoRA 的框内命中率 **17.09% → 38.59%** |
+
+多步数据来自受控模拟网页。发布回归沿用了看过失败案例的任务，不能用于估算开放网站成功率。浏览器实验用 DOM 检查落点来触发二次定位，离线实验另测按置信度触发的效果。
+
+## 无需 GPU 即可复算
+
+在仓库根目录使用 Python 3.10+ 运行以下命令。只读取随仓库发布的摘要和匿名标记。
+
+```bash
+python verify_results.py
+python agent/zoom/score_zoom.py
+python agent/verify.py
+```
+
+要运行完整双模型流程，请看[环境和模型配置](agent/README.md)。[规划器](agent/planner.cjs)、[定位器](agent/grounder.py)、[浏览器执行器](agent/browser.cjs)、[评分脚本](agent/judge.py)和[逐步核验](agent/audit.cjs)均可单独查看。
+
+## 单步定位示例
 
 四张卡片都有同名的 Open 按钮。下面的指令要求模型根据项目标题选对其中一个。
 
@@ -18,9 +47,9 @@
 
 模型输出归一化坐标 `[94, 428]`。执行器将它换算为 956 × 661 视口中的 `(89, 282)`，点击后读到了标题为 **Release planning** 的对话框。[查看这次点击的原始坐标和页面状态](docs/click-example.json)
 
-这个实验只给模型截图和文字。页面元素信息用于构造标注、核验点击结果。另一个多字段表单演示还会用页面状态决定下一步，并在输入前检查焦点，避免误写其他字段。
+这个实验只给模型截图和文字。页面元素信息用于构造标注、核验点击结果。多步规划器还会读取可见页面状态，并在输入前检查焦点。
 
-## 如何评测
+## 视觉模型的训练与单步评测
 
 - **划分数据**。按应用家族划分公共数据，按页面布局划分合成数据。统一图像尺寸和 RGB 像素的哈希算法，检查训练与验证、开发、测试图片没有重合。
 - **微调模型**。合并 5,354 条清洗后的公共指令和 384 条合成指令。冻结视觉编码器和基座参数，只训练语言侧 LoRA，并仅对回答部分计算损失。
@@ -44,9 +73,9 @@
 
 **结果适用范围**。公共测试集由 19 张截图上的 1,428 条指令组成，使用项目自定义划分，不能直接与官方榜单对比。早期实验已评测其中 256 条。浏览器的 32 个用例来自 8 张本地合成页面截图，只衡量一次点击是否成功。训练与测试的中断恢复记录见[报告](docs/results/README.md)。
 
-## 快速上手
+## 运行早期 Selenium 表单演示
 
-只需要 Python 3.12 即可核对已发布的汇总数字、选模顺序和示例截图哈希。该命令不加载模型，也不会下载数据。
+使用 Python 3.12 核对单步定位结果后，可以单独运行早期表单演示。
 
 ```bash
 git clone https://github.com/Spike-Zhu81/gui-agent.git
@@ -73,4 +102,4 @@ ollama pull qwen3.5:4b-q4_K_M
 | 单轮微调、评测、模型冻结 | [train_epoch.py](grounding/experiment/train_epoch.py) · [evaluate_final.py](grounding/experiment/evaluate_final.py) · [freeze.py](grounding/experiment/freeze.py) |
 | 本地推理服务与浏览器执行 | [serve.py](grounding/serve.py) · [run_adjacent_transfer.py](grounding/run_adjacent_transfer.py) |
 
-模型来自 [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B)，公共数据来自 [showlab/ShowUI-desktop](https://huggingface.co/datasets/showlab/ShowUI-desktop)。仓库提供源码、合成示例与汇总证据。原始公共截图、模型权重、逐条数据和本地运行日志不随仓库分发。
+模型来自 [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B)，公共数据来自 [showlab/ShowUI-desktop](https://huggingface.co/datasets/showlab/ShowUI-desktop)。仓库提供源码、合成示例与汇总证据。仓库不分发原始公共截图、模型权重和完整运行日志。匿名命中标记与模拟任务摘要用于核对公开数字。
