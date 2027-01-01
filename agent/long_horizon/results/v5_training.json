@@ -1,0 +1,79 @@
+{
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 1,
+  "layers": [
+    27,
+    31
+  ],
+  "trainable": 770048,
+  "seed": 9021,
+  "micro_batch": 4,
+  "grad_accum": 2,
+  "peak_lr": 0.000105,
+  "steps": 380,
+  "samples": {
+    "plan": 20,
+    "flag": 16,
+    "filter": 20,
+    "judge": 16,
+    "value": 12,
+    "pick": 320,
+    "branch": 600,
+    "nav": 1239,
+    "complete": 440,
+    "commit": 352
+  },
+  "before": {
+    "branch": {
+      "n": 144,
+      "correct": 102
+    },
+    "commit": {
+      "n": 96,
+      "correct": 48,
+      "rejected_bad": 48,
+      "allowed_good": 0
+    },
+    "complete": {
+      "n": 120,
+      "correct": 60,
+      "rejected_bad": 60,
+      "allowed_good": 0
+    },
+    "nav": {
+      "n": 237,
+      "correct": 148
+    },
+    "pick": {
+      "n": 48,
+      "correct": 30
+    }
+  },
+  "after": {
+    "branch": {
+      "n": 144,
+      "correct": 104
+    },
+    "commit": {
+      "n": 96,
+      "correct": 51,
+      "rejected_bad": 31,
+      "allowed_good": 20
+    },
+    "complete": {
+      "n": 120,
+      "correct": 91,
+      "rejected_bad": 52,
+      "allowed_good": 39
+    },
+    "nav": {
+      "n": 237,
+      "correct": 167
+    },
+    "pick": {
+      "n": 48,
+      "correct": 37
+    }
+  }
+}

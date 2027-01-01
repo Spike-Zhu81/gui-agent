@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Atlas / Workspace</title>
+<style>*{box-sizing:border-box}body{margin:0;font:18px "Segoe UI",Arial,sans-serif;background:#f3f5f9;color:#13263f;--tone:#106c65;--bg:#e8f5f2}body.b{--tone:#4153aa;--bg:#eef0fe;background:#f5f6fc}body.c{--tone:#a24626;--bg:#fff1ea;background:#faf7f5}
+header{padding:25px 58px 25px;background:#122940;color:#fff;display:flex;align-items:center;gap:24px}header strong{letter-spacing:3px;font-size:17px}header span{padding-left:26px;border-left:1px solid #ffffff50;font-weight:500}header small{margin-left:auto;font-size:13px;color:#c4d3e1;letter-spacing:1.2px}
+main{padding:42px 54px}h1{margin:0 0 28px;font-size:32px;font-weight:650}.pane{display:grid;grid-template-columns:1fr 465px;gap:25px;align-items:start}.b .pane{grid-template-columns:465px 1fr}.b article{order:2}.c .pane{grid-template-columns:1fr 1fr}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:1.75px;color:var(--tone);margin:0 0 18px}article{background:white;border:1px solid #dce3ec;box-shadow:0 3px 12px #1b324307;border-radius:13px;padding:25px}#text{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+section{background:var(--bg);padding:24px;border-radius:14px}#list{display:grid;gap:10px}button{border:1px solid #bacbd8;font:600 18px "Segoe UI";width:100%;border-radius:9px;background:white;color:var(--tone);min-height:51px;padding:8px 14px;cursor:pointer}button:hover{background:var(--tone);color:white}button:focus{outline:none}.c button{border-radius:5px}.c header{background:#412e32}.b header{background:#1e2c5e}
+</style><body><header><strong>ATLAS</strong><span id="service"></span><small>LOCAL WORKSPACE</small></header>
+<main><h1 id="page"></h1><div class="pane"><article><h2>Details</h2><div id="text"></div></article><section><h2 id="option">Actions</h2><div id="list"></div></section></div></main>
+<script>
+const el=id=>document.getElementById(id)
+window.render=(theme,title,v)=>{
+ document.body.className=theme
+ el('service').textContent=title
+ el('page').textContent=v.page
+ el('text').textContent=v.text
+ el('option').textContent=v.actions.length?'Actions':'Closed'
+ el('list').replaceChildren()
+ window.clicked=null
+ window.__widgets8=v.actions.map((a,i)=>{
+   const b=document.createElement('button'); b.textContent=a
+   b.addEventListener('click',e=>{if(e.isTrusted && window.clicked===null) window.clicked=i})
+   el('list').appendChild(b);return b
+ })
+}
+</script></body></html>
